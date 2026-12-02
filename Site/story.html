@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Судьба молодого дворянина</title>
+  <meta name="description" content="Текстовая RPG въ мірѣ Новоріша. Военный путь, морской путь или дѣловой.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/story.css?v=33">
+</head>
+<body class="sudba-page">
+
+  <!-- ====== ШАПКА ====== -->
+  <div class="sudba-bar">
+    <a href="index.html" class="sudba-bar__brand">
+      <span class="sudba-bar__mark">Н</span>
+      <span>
+        <span class="sudba-bar__name">Нуворішъ</span>
+        <span class="sudba-bar__sub">· Судьба</span>
+      </span>
+    </a>
+
+    <!-- Статус героя -->
+    <div class="hud-strip" id="hudStrip">
+      <span class="hud-strip__path" id="pathBadge">Путь не избран</span>
+      <span class="hud-strip__turns">Ход <b id="turns">0</b></span>
+      <span class="hud-strip__money">Капитал: <b id="money">100 р.</b></span>
+      <span class="hud-strip__stats" id="stats"></span>
+    </div>
+
+    <!-- Кнопки -->
+    <div class="sudba-bar__menu">
+      <a href="index.html" class="mbtn mbtn--ghost">Главная</a>
+      <button class="mbtn mbtn--ghost" data-menu="saves">💾 Сохранения</button>
+      <button class="mbtn mbtn--ghost" data-menu="dossier">👤 Досье</button>
+      <button class="mbtn mbtn--ghost" data-menu="help">? Помощь</button>
+      <button class="mbtn mbtn--ghost" data-menu="settings">⚙ Настройки</button>
+      <button class="mbtn mbtn--ghost" data-menu="restart">↺ Заново</button>
+    </div>
+  </div>
+
+  <!-- ====== СЦЕНА (на всю ширину) ====== -->
+  <main class="stage" id="stage">
+
+    <!-- картина сцены: растянута на всю ширину страницы -->
+    <div class="scene-art" id="sceneArt" aria-hidden="true">
+      <div class="stage__credit" id="sceneCredit" hidden></div>
+    </div>
+
+    <header class="stage__header">
+      <p class="stage__chapter" id="chapter"></p>
+      <h1 class="stage__title" id="sceneTitle"></h1>
+      <p class="stage__place" id="place"></p>
+      <div class="stage__rule">✦✦✦</div>
+    </header>
+
+    <div class="prose" id="prose"></div>
+
+    <div class="choices" id="choices"></div>
+
+  </main>
+
+  <!-- ====== МОДАЛКА ====== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box">
+      <button class="modal__close" id="modalClose" data-close>✕</button>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ====== ИЗВѢЩЕНІЕ ====== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ====== ДАННЫЕ + ДВИЖОКЪ ====== -->
+  <script src="assets/story.data.js?v=33"></script>
+  <script src="assets/story.js?v=33"></script>
+
+</body>
+</html>

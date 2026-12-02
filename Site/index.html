@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нуворишъ — Ведомости Тихоокеанского края</title>
+<meta name="description" content="Нуворишъ — экономическая MMO о промыслах, артелях и капитале на Северной Пацифике. Начни с каяка — закончи синдикатом.">
+<meta property="og:title" content="Нуворишъ — экономическая MMO на Северной Пацифике">
+<meta property="og:description" content="Начни с каяка и сети. Закончи трестом, который диктует цены трём океанам.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2e8d5'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%231c1a17' stroke-width='2'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%231c1a17' text-anchor='middle'%3E%D0%9D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ===================== ШАПКА-МАСХЕД ===================== -->
+<!-- ===================== ВЫХОДНЫЕ СВЕДЕНИЯ ===================== -->
+<div class="edition">
+  <div class="edition__inner">
+    <span>Изданіе Товарищества «Нуворишъ»</span>
+    <span class="edition__mid">Продаётся во всѣхъ портахъ Тихоокеанскаго края</span>
+    <span>№ 147 · Четвергъ, 9 іюня</span>
+  </div>
+</div>
+
+<!-- ===================== ШАПКА ===================== -->
+<header class="topbar" id="top">
+  <div class="topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mono">Н</span>
+      <span class="brand__text">
+        <span class="brand__name">Нуворишъ</span>
+        <span class="brand__sub">Вѣдомости Тихоокеанскаго края</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a class="nav__item" href="#world">Географія</a>
+      <a class="nav__item" href="#trades">Промыслы</a>
+      <a class="nav__item" href="#ladder">Лѣстница чиновъ</a>
+      <a class="nav__item" href="#economy">Торговля</a>
+      <a class="nav__item" href="#roadmap">Изданіе</a>
+      <a class="nav__item" href="story.html">Исторія</a>
+      <a class="nav__item nav__item--cta" href="#join">Подписка</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== ПЕРЕДОВИЦА ===================== -->
+<section class="front">
+  <div class="front__scene">
+    <img class="front__photo"
+         src="assets/hero.jpg"
+         alt="Порт Ново-Архангельска: пристань с грузчиками, пароход у причала, деревянные дома и собор на сопке в утреннем тумане">
+    <div class="front__veil" aria-hidden="true"></div>
+
+    <div class="front__inner">
+      <p class="front__kicker">Передовая статья · Портъ Ново-Архангельскъ</p>
+      <h1 class="front__title">Нуворишъ</h1>
+      <p class="front__sub">Вѣдомости Тихоокеанскаго края</p>
+      <p class="front__lead">
+        Экономическая игра о промыслах, артелях и капитале. Начните съ каяка
+        и сѣти — а закончите трестомъ, что диктуетъ цѣны трёмъ океанамъ.
+      </p>
+      <div class="front__actions">
+        <a class="stamp stamp--solid" href="#join">Подписаться на ведомости</a>
+        <a class="stamp stamp--light" href="assets/Nouvorish_GDD_v0.1.pdf" target="_blank" rel="noopener">Читать устав (PDF)</a>
+      </div>
+      <dl class="front__figures">
+        <div><dt>Промысловъ</dt><dd>10</dd></div>
+        <div><dt>Ступеней роста</dt><dd>8</dd></div>
+        <div><dt>Артель</dt><dd>до 30</dd></div>
+        <div><dt>Океана</dt><dd>3</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="front__caption">Съ натуры. Портъ Ново-Архангельскъ: пристань, пароходы и соборъ на сопкѣ.</p>
+</section>
+
+<!-- ===================== ТЕЛЕГРАФНАЯ ЛЕНТА ===================== -->
+<section class="wire" aria-label="Телеграфные сообщения">
+  <div class="wire__head">
+    <span class="wire__lamp" aria-hidden="true"></span>
+    <span>Телеграфъ</span>
+    <span class="wire__status">линія дѣйствуетъ</span>
+  </div>
+  <div class="wire__viewport">
+    <div class="wire__track">
+      <span class="wire__msg"><b class="morse">·−·−</b> Курсъ золотника — 5 р. 50 к.</span>
+      <span class="wire__msg"><b class="morse">−···</b> Ходъ лосося начался на Кадьякѣ</span>
+      <span class="wire__msg"><b class="morse">·−··</b> Беринговская лихорадка: пароходъ «Аляска» зафрахтованъ</span>
+      <span class="wire__msg"><b class="morse">−−·−</b> Шкура калана въ Лондонѣ — 312 р.</span>
+      <span class="wire__msg"><b class="morse">··−−</b> Японская эскадра замѣчена у Курилъ</span>
+      <span class="wire__msg"><b class="morse">·−·</b> Торги на угольныя концессіи — 14 іюня</span>
+
+      <span class="wire__msg"><b class="morse">·−·−</b> Курсъ золотника — 5 р. 50 к.</span>
+      <span class="wire__msg"><b class="morse">−···</b> Ходъ лосося начался на Кадьякѣ</span>
+      <span class="wire__msg"><b class="morse">·−··</b> Беринговская лихорадка: пароходъ «Аляска» зафрахтованъ</span>
+      <span class="wire__msg"><b class="morse">−−·−</b> Шкура калана въ Лондонѣ — 312 р.</span>
+      <span class="wire__msg"><b class="morse">··−−</b> Японская эскадра замѣчена у Курилъ</span>
+      <span class="wire__msg"><b class="morse">·−·</b> Торги на угольныя концессіи — 14 іюня</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ПЕРЕДОВИЦА / О ИГРЕ ===================== -->
+<section class="section section--paper" id="about">
+  <div class="wrap">
+    <div class="cols">
+      <article class="col col--main">
+        <p class="rubric reveal">Къ читателямъ</p>
+        <h2 class="headline reveal" data-delay="1">О чём эта газета</h2>
+        <p class="lead dropcap reveal" data-delay="2">
+          Когда на Кенае нашли золото, продажа Аляски не состоялась.
+          Спустя тридцать лет Северная Пацифика стала местом, где сходятся
+          русские откупа, японские концессии и британские торговые дома.
+        </p>
+        <p class="reveal" data-delay="3">
+          Здесь не женятся на титулах. Здесь считают обороты. Вы начинаете
+          промысловиком с личным билетом и долей в чужой лодке. Через сезон
+          у вас своя артель, через два — торговый дом, а там и до картельного
+          соглашения недалеко.
+        </p>
+
+        <div class="rule rule--ornament reveal" data-delay="3" aria-hidden="true">
+          <span>❦</span>
+        </div>
+
+        <ul class="tenets reveal" data-delay="4">
+          <li><strong>Промысел — ремесло, а не клик.</strong> Погода, снасть, знание места и риск решают больше, чем уровень.</li>
+          <li><strong>Артель — социальный атом.</strong> Общий котёл, паи, круговая порука и право раскола.</li>
+          <li><strong>Капитал — язык силы.</strong> Деньги покупают лицензии, суда, голоса и молчание.</li>
+          <li><strong>Мир живёт без вас.</strong> Миграции, цены, шторма и политика идут своим ходом.</li>
+        </ul>
+      </article>
+
+      <aside class="col col--side reveal" data-delay="2">
+        <div class="clipping">
+          <p class="clipping__stamp">Справка редакціи</p>
+          <dl class="clipping__list">
+            <div><dt>Жанр</dt><dd>MMO-экономическая RPG</dd></div>
+            <div><dt>Сеттинг</dt><dd>Альтернативная история</dd></div>
+            <div><dt>Стартовая зона</dt><dd>Кадьяк и Афогнак</dd></div>
+            <div><dt>Масштаб</dt><dd>Побережье Тихого океана</dd></div>
+            <div><dt>Движок</dt><dd>Unreal Engine 5</dd></div>
+            <div><dt>Платформа</dt><dd>PC</dd></div>
+            <div><dt>Модель</dt><dd>Buy-to-play, без pay-to-win</dd></div>
+            <div><dt>Возраст</dt><dd>16+</dd></div>
+          </dl>
+          <p class="clipping__note">Устав общества — концепт. Пункты калибруются на прототипе.</p>
+        </div>
+
+        <div class="notice">
+          <p class="notice__head">Объявленіе</p>
+          <p>Товарищество приглашает в артель людей с руками и терпением. Плата — по паю, доля — по уставу.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ГЕОГРАФИЯ ===================== -->
+<section class="section section--news" id="world">
+  <div class="world-scene reveal">
+    <img class="world-scene__photo" src="assets/chart.jpg"
+         alt="Навигацкий стол в каюте: морская карта, компас, бинокль, линейка и циркуль" loading="lazy">
+    <div class="world-scene__veil" aria-hidden="true"></div>
+    <header class="section__head world-scene__inner">
+      <p class="rubric">Отдѣлъ географіи</p>
+      <h2 class="headline headline--inv">Мир открывается по одному</h2>
+      <p class="section__sub">
+        Новый берег попадает в ведомости только тогда, когда на нём есть полный
+        оборот: добыча, переработка, вывоз и спрос. Иначе это не мир, а декорация.
+      </p>
+      <p class="world-scene__cap">Съ натуры: навигацкій столъ въ каютѣ начальника порта.</p>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <div class="regions">
+      <article class="region reveal">
+        <p class="region__top"><span class="region__num">I</span><span class="mark mark--live">Первый выпускъ</span></p>
+        <h3>Кадьякъ и Афогнакъ</h3>
+        <p>Фьорды, тайга, лежбища калана. Русские форпосты и стойбища алутиик.</p>
+        <p class="region__tags"><span>Морской звѣрь</span><span>Рыба</span><span>Ягода</span><span>Пушнина</span></p>
+      </article>
+
+      <article class="region reveal" data-delay="1">
+        <p class="region__top"><span class="region__num">II</span><span class="mark">Второй выпускъ</span></p>
+        <h3>Кенай и заливъ</h3>
+        <p>Золотые россыпи, консервные заводы, угольные пласты и первый ажиотаж.</p>
+        <p class="region__tags"><span>Золото</span><span>Лѣсъ</span><span>Уголь</span></p>
+      </article>
+
+      <article class="region reveal" data-delay="2">
+        <p class="region__top"><span class="region__num">III</span><span class="mark">Второй выпускъ</span></p>
+        <h3>Ново-Архангельскъ</h3>
+        <p>Столица края: верфи, банки, губернская канцелярия и газеты.</p>
+        <p class="region__tags"><span>Судостроеніе</span><span>Торговля</span><span>Канцелярія</span></p>
+      </article>
+
+      <article class="region reveal">
+        <p class="region__top"><span class="region__num">IV</span><span class="mark">Третій выпускъ</span></p>
+        <h3>Охотское море</h3>
+        <p>Камчатка, крабовые банки, вулканический пепел и пушной сезон.</p>
+        <p class="region__tags"><span>Крабъ</span><span>Лосось</span><span>Пушнина</span></p>
+      </article>
+
+      <article class="region reveal" data-delay="1">
+        <p class="region__top"><span class="region__num">V</span><span class="mark">Третій выпускъ</span></p>
+        <h3>Каскадный край</h3>
+        <p>Серафиновскъ и Троицкъ: лѣсъ, уголь, желѣзная дорога, факторіи и миссіи.</p>
+        <p class="region__tags"><span>Лѣсъ</span><span>Уголь</span><span>Зерно</span></p>
+      </article>
+
+      <article class="region reveal" data-delay="2">
+        <p class="region__top"><span class="region__num">VI</span><span class="mark">Третій выпускъ</span></p>
+        <h3>Калифорния</h3>
+        <p>Форт-Росс и виноградники: портъ, золото и американские тресты.</p>
+        <p class="region__tags"><span>Вино</span><span>Золото</span><span>Портъ</span></p>
+      </article>
+
+      <article class="region reveal">
+        <p class="region__top"><span class="region__num">VII</span><span class="mark">Четвёртый выпускъ</span></p>
+        <h3>Сахалинъ и Курилы</h3>
+        <p>Уголь, нефть, рыбные концессии и японская администрация на горизонте.</p>
+        <p class="region__tags"><span>Нефть</span><span>Уголь</span><span>Концессіи</span></p>
+      </article>
+
+      <article class="region reveal" data-delay="1">
+        <p class="region__top"><span class="region__num">VIII</span><span class="mark">Четвёртый выпускъ</span></p>
+        <h3>Хоккайдо и Нагасаки</h3>
+        <p>Верфи, шёлк, фарфор, чай и рынки, где ваша цена уже не решает ничего.</p>
+        <p class="region__tags"><span>Верфи</span><span>Шёлкъ</span><span>Чай</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ПРОМЫСЛЫ ===================== -->
+<section class="section section--paper" id="trades">
+  <div class="wrap">
+    <header class="section__head section__head--left">
+      <p class="rubric reveal">Отдѣлъ промысловъ</p>
+      <h2 class="headline reveal" data-delay="1">Десять способов добыть первый рубль</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Сырец почти ничего не стоит. Деньги — в переделе: засол, выделка,
+        консервная банка, слиток. Одиночка продаёт сырьё, компания продаёт продукт.
+      </p>
+    </header>
+
+    <div class="trades">
+      <article class="trade reveal">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 3v9"/><path d="M9 6l3-3 3 3"/></svg>
+        </span>
+        <h3>Морская охота</h3>
+        <p>Калан, котик, морж. Байдара, гарпун и очень холодная вода.</p>
+        <span class="trade__season">Весна — осень</span>
+      </article>
+
+      <article class="trade reveal" data-delay="1">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="7" r="1.6"/><path d="M12 10c-3 0-5 2.5-5 5.5S9.5 21 12 21s5-2.5 5-5.5S15 10 12 10z"/></svg>
+        </span>
+        <h3>Пушной промысел</h3>
+        <p>Соболь, песец, выдра. Капканы, тропы и умение читать след.</p>
+        <span class="trade__season">Осень — зима</span>
+      </article>
+
+      <article class="trade reveal" data-delay="2">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-5 9-5 9 5 9 5-3.5 5-9 5-9-5-9-5z"/><path d="M20 12l2.5-3v6z"/><circle cx="7.5" cy="12" r=".8"/></svg>
+        </span>
+        <h3>Рыболовство</h3>
+        <p>Лосось, треска, палтус. Сеть, ярус и ход, который нельзя пропустить.</p>
+        <span class="trade__season">Ход рыбы</span>
+      </article>
+
+      <article class="trade reveal">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21L17 8"/><path d="M9 3c4 0 8 2 10 6-3-2-6-2-9-1"/><path d="M17 8l3 3"/></svg>
+        </span>
+        <h3>Золотодобыча</h3>
+        <p>Лоток, вашгерд, драга. Россыпь кормит год, жила — десять.</p>
+        <span class="trade__season">Круглый год</span>
+      </article>
+
+      <article class="trade reveal" data-delay="1">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-2 9H6z"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M9 14v2M15 14v2"/></svg>
+        </span>
+        <h3>Собирательство</h3>
+        <p>Ягода, гриб, кедровый орех, ламинария. Дёшево, но с чего-то надо начинать.</p>
+        <span class="trade__season">Лето — осень</span>
+      </article>
+
+      <article class="trade reveal" data-delay="2">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/></svg>
+        </span>
+        <h3>Лесозаготовка</h3>
+        <p>Бревно, дрова, дёготь. Валка — самое честное ремесло и самое опасное.</p>
+        <span class="trade__season">Круглый год</span>
+      </article>
+
+      <article class="trade reveal">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9c0-4-3-6-7-6 1 3 3 5 7 6z"/><path d="M12 9c0-4 3-6 7-6-1 3-3 5-7 6z"/></svg>
+        </span>
+        <h3>Крупный зверь</h3>
+        <p>Медведь, лось, олень. Крупный калибр, мясо, шкура и рога на стену.</p>
+        <span class="trade__season">Осень — зима</span>
+      </article>
+
+      <article class="trade reveal" data-delay="1">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c3 4 9 4 13 1l5 3-2-6c-3-4-9-5-13-2z"/><circle cx="8" cy="12" r=".7"/><path d="M10 6c1-2 3-2 4 0"/></svg>
+        </span>
+        <h3>Китобойный</h3>
+        <p>Гарпунная пушка и шхуна. Жир, ус, кость — и самый высокий риск в игре.</p>
+        <span class="trade__season">Лето</span>
+      </article>
+
+      <article class="trade reveal" data-delay="2">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L11 5l3 5 5-6-1 8 3 3"/><path d="M3 21h18"/></svg>
+        </span>
+        <h3>Уголь и нефть</h3>
+        <p>Кирка, буровая, обвал и рудничный газ. Топливо для всей эпохи.</p>
+        <span class="trade__season">Круглый год</span>
+      </article>
+
+      <article class="trade reveal">
+        <span class="trade__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 11c4 0 6-3 6-7-4 0-6 3-6 7z"/><path d="M8 21h8"/></svg>
+        </span>
+        <h3>Сельское хозяйство</h3>
+        <p>Зерно, овощ, вино. Поздние регионы кормят ранние — и это тоже бизнес.</p>
+        <span class="trade__season">По сезону</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ЛЕСТНИЦА ===================== -->
+<section class="section section--news section--ladder" id="ladder">
+  <div class="wrap">
+    <header class="section__head section__head--left">
+      <p class="rubric reveal">Табель о рангахъ</p>
+      <h2 class="headline headline--inv reveal" data-delay="1">От артели до синдиката</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Верхние ступени — не победа, а смена игры. Вы больше не добываете.
+        Вы управляете рисками.
+      </p>
+    </header>
+
+    <div class="ladder reveal" data-delay="2">
+      <div class="ladder__rail" role="tablist" aria-label="Ступени объединений">
+        <button class="ladder__node is-active" role="tab" aria-selected="true" data-step="0"><span class="ladder__dot"></span><span class="ladder__label">Промысловикъ</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="1"><span class="ladder__dot"></span><span class="ladder__label">Ватага</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="2"><span class="ladder__dot"></span><span class="ladder__label">Артель</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="3"><span class="ladder__dot"></span><span class="ladder__label">Товарищество</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="4"><span class="ladder__dot"></span><span class="ladder__label">Компанія</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="5"><span class="ladder__dot"></span><span class="ladder__label">Картель</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="6"><span class="ladder__dot"></span><span class="ladder__label">Трестъ</span></button>
+        <button class="ladder__node" role="tab" aria-selected="false" data-step="7"><span class="ladder__dot"></span><span class="ladder__label">Синдикатъ</span></button>
+      </div>
+
+      <div class="ladder__panels">
+        <div class="ladder__panel is-active" data-panel="0" role="tabpanel">
+          <p class="ladder__meta"><span>Ступень I</span><span>1 человѣкъ</span></p>
+          <h3>Промысловикъ</h3>
+          <p>Личный билет, каяк и сеть. Всё имущество помещается в байдару — и тонет вместе с ней.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> личный билет, базовые снасти, скупщика</p>
+        </div>
+        <div class="ladder__panel" data-panel="1" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень II</span><span>2–5 человѣкъ</span></p>
+          <h3>Ватага</h3>
+          <p>Общий лагерь и складчина на снасть. Первый опыт делить добычу по-честному — или не очень.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> общий склад, раздел добычи, артельный костёр</p>
+        </div>
+        <div class="ladder__panel" data-panel="2" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень III</span><span>6–30 человѣкъ</span></p>
+          <h3>Артель</h3>
+          <p>Устав, вступительный взнос и выборный староста с правом подписи. Круговая порука защищает от долгов — и связывает руки.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> артельные угодья, оптовые скидки, баркас, «помочи»</p>
+        </div>
+        <div class="ladder__panel" data-panel="3" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень IV</span><span>30–100 человѣкъ · 5 000 р.</span></p>
+          <h3>Товарищество</h3>
+          <p>Торговый дом с конторой и печатью. Появляются наёмные рабочие, а с ними — заботы о жаловании и жилье.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> здания, конторы, наём, банковский кредит</p>
+        </div>
+        <div class="ladder__panel" data-panel="4" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень V</span><span>100–500 человѣкъ · 50 000 р.</span></p>
+          <h3>Компанія</h3>
+          <p>Акционерное общество с советом директоров. Можно продать долю ради капитала — и потерять контроль.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> суда, филиалы, акции, биржевой листинг</p>
+        </div>
+        <div class="ladder__panel" data-panel="5" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень VI</span><span>3+ компаній · 40% рынка</span></p>
+          <h3>Картель</h3>
+          <p>Соглашение о ценах, квотах и разделе рынков. Каждый сохраняет самостоятельность — и каждый может выйти из сделки.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> установку цен, квоты, раздел рынков</p>
+        </div>
+        <div class="ladder__panel" data-panel="6" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень VII</span><span>Сліяніе · 60% рынка</span></p>
+          <h3>Трестъ</h3>
+          <p>Полное слияние в единый баланс. Эффективность растёт, автономия исчезает, а губернская канцелярия начинает читать ваши бумаги внимательнее.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> вертикальную интеграцию, единый баланс, господряды</p>
+        </div>
+        <div class="ladder__panel" data-panel="7" role="tabpanel" hidden>
+          <p class="ladder__meta"><span>Ступень VIII</span><span>Монополія · 75% рынка</span></p>
+          <h3>Синдикатъ</h3>
+          <p>Вы диктуете тарифы и цены. И получаете обратную тягу: забастовки, разоблачения в прессе, имперский аудит и конкурентов, которых государство поддерживает против вас.</p>
+          <p class="ladder__unlock"><span>Открываетъ</span> госконтракты, лобби, влияние на тарифы</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ЭКОНОМИКА ===================== -->
+<section class="section section--paper" id="economy">
+  <div class="wrap">
+    <header class="section__head section__head--left">
+      <p class="rubric reveal">Торговый отдѣлъ</p>
+      <h2 class="headline reveal" data-delay="1">Груз плывёт три часа. Шторм его топит.</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Цены живут, деньги уходят из мира через налоги и жалование,
+        а расстояние — это не декорация, а статья расходов.
+      </p>
+    </header>
+
+    <div class="chain reveal" data-delay="2">
+      <div class="chain__row">
+        <span class="chain__label">Рыба</span>
+        <span class="chip">Лосось</span><i>→</i><span class="chip">Засол</span><i>→</i><span class="chip">Бочка</span><i>→</i><span class="chip">Пароход</span><i>→</i><span class="chip chip--end">Рынок</span>
+      </div>
+      <div class="chain__row">
+        <span class="chain__label">Пушнина</span>
+        <span class="chip">Шкурка</span><i>→</i><span class="chip">Выделка</span><i>→</i><span class="chip">Мех</span><i>→</i><span class="chip">Портной</span><i>→</i><span class="chip chip--end">Лондон</span>
+      </div>
+      <div class="chain__row">
+        <span class="chain__label">Золото</span>
+        <span class="chip">Песок</span><i>→</i><span class="chip">Аффинаж</span><i>→</i><span class="chip">Слиток</span><i>→</i><span class="chip chip--end">Банк</span>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="feature reveal">
+        <h3>Четыре уровня рынка</h3>
+        <p>Лавка скупщика, провинциальный аукцион, региональная биржа и мировая — с разными правилами и разными людьми.</p>
+      </article>
+      <article class="feature reveal" data-delay="1">
+        <h3>Кредит и векселя</h3>
+        <p>6% для надёжных, 40% для новых. Вексель ходит как платёжное средство — и создаёт цепочки крахов.</p>
+      </article>
+      <article class="feature reveal" data-delay="2">
+        <h3>Фрахт и страхование</h3>
+        <p>Купили шхуну — работайте перевозчиком. Дальний рейс страхуют, иначе один шторм закрывает сезон.</p>
+      </article>
+      <article class="feature reveal" data-delay="3">
+        <h3>Деньги уходят из мира</h3>
+        <p>Налоги, пошлины, жалование, амортизация. Без стоков инфляция съедает экономику за месяц.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== СЕЗОНЫ ===================== -->
+<section class="section section--news" id="seasons">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="rubric reveal">Календарь промысловъ</p>
+      <h2 class="headline headline--inv reveal" data-delay="1">Четыре сезона, три недели</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Прогноз погоды — товар. Барометр, приметы и телеграф стоят денег,
+        а ошибочный прогноз — стоит лодки.
+      </p>
+    </header>
+
+    <div class="seasons">
+      <article class="season season--spring reveal">
+        <p class="season__num">I</p>
+        <h3>Весна</h3>
+        <ul>
+          <li>Начало хода лосося</li>
+          <li>Тюленьи лежбища</li>
+          <li>Распутица и сход снега</li>
+        </ul>
+      </article>
+      <article class="season season--summer reveal" data-delay="1">
+        <p class="season__num">II</p>
+        <h3>Лето</h3>
+        <ul>
+          <li>Пик рыбалки и заводов</li>
+          <li>Ягода, гриб, орех</li>
+          <li>Шторма и тайфуны</li>
+        </ul>
+      </article>
+      <article class="season season--autumn reveal" data-delay="2">
+        <p class="season__num">III</p>
+        <h3>Осень</h3>
+        <ul>
+          <li>Открытие пушного сезона</li>
+          <li>Ход оленя</li>
+          <li>Заготовка на зиму</li>
+        </ul>
+      </article>
+      <article class="season season--winter reveal" data-delay="3">
+        <p class="season__num">IV</p>
+        <h3>Зима</h3>
+        <ul>
+          <li>Лёд и собачьи упряжки</li>
+          <li>Короткий день</li>
+          <li>Обморожение и голод</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ТРАНСПОРТ ===================== -->
+<section class="section section--news section--transport" id="transport">
+  <div class="wrap">
+    <header class="section__head section__head--left">
+      <p class="rubric reveal">Пути сообщенія</p>
+      <h2 class="headline headline--inv reveal" data-delay="1">От каяка до аэроплана</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Эпоха меняется на глазах одного поколения. Тот, кто первым поставил
+        паровую машину на шхуну, забрал рынок.
+      </p>
+    </header>
+
+    <ol class="eras">
+      <li class="era reveal"><span class="era__year">Начало</span><h3>Каяк</h3><p>20–60 кг. Дёшево и смертельно в шторм.</p></li>
+      <li class="era reveal" data-delay="1"><span class="era__year">Начало</span><h3>Баркас</h3><p>200–600 кг. Всё зависит от ветра.</p></li>
+      <li class="era reveal" data-delay="2"><span class="era__year">Начало</span><h3>Шхуна</h3><p>2–5 т. Основной рабочий транспорт Севера.</p></li>
+      <li class="era reveal" data-delay="3"><span class="era__year">Паръ</span><h3>Пароход</h3><p>100–500 т. Регулярные линии и расписание.</p></li>
+      <li class="era reveal" data-delay="4"><span class="era__year">Сталь</span><h3>Железная дорога</h3><p>Вагоны, шпалы и выкупленные полосы отчуждения.</p></li>
+      <li class="era reveal" data-delay="5"><span class="era__year">Воздух</span><h3>Аэроплан</h3><p>0,3 т. Быстро, дорого, смертельно красиво.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== ДОРОЖНАЯ КАРТА ===================== -->
+<section class="section section--paper" id="roadmap">
+  <div class="wrap">
+    <header class="section__head section__head--left">
+      <p class="rubric reveal">Отъ редакціи</p>
+      <h2 class="headline reveal" data-delay="1">Как мы это построим</h2>
+      <p class="section__sub reveal" data-delay="2">
+        Никаких «сначала весь Тихий океан». Сначала — один остров,
+        в котором хочется прожить четыре часа подряд.
+      </p>
+    </header>
+
+    <ol class="road">
+      <li class="road__item reveal">
+        <span class="road__dot"></span>
+        <div class="road__body">
+          <span class="road__when">Выпускъ первый · 3–4 мѣсяца</span>
+          <h3>Прототип</h3>
+          <p>Один остров, два промысла, лодка и скупщик. Критерий: цикл «добыл — продал — улучшился» уже интересен.</p>
+        </div>
+      </li>
+      <li class="road__item reveal" data-delay="1">
+        <span class="road__dot"></span>
+        <div class="road__body">
+          <span class="road__when">Выпускъ второй · 6–9 мѣсяцевъ</span>
+          <h3>Вертикальный срез</h3>
+          <p>Кадьяк целиком: четыре промысла, артель на восемь человек, четыре часа игры без провисаний.</p>
+        </div>
+      </li>
+      <li class="road__item reveal" data-delay="2">
+        <span class="road__dot"></span>
+        <div class="road__body">
+          <span class="road__when">Выпускъ третій · +3 мѣсяца</span>
+          <h3>Кооператив</h3>
+          <p>Сетевой код, общий склад, устав артели. Восемь игроков стабильно в одной зоне.</p>
+        </div>
+      </li>
+      <li class="road__item reveal" data-delay="3">
+        <span class="road__dot"></span>
+        <div class="road__body">
+          <span class="road__when">Выпускъ четвёртый · +6 мѣсяцевъ</span>
+          <h3>Альфа</h3>
+          <p>Экономика, контракты, два региона, транспорт. Сто игроков и живой рынок.</p>
+        </div>
+      </li>
+      <li class="road__item reveal" data-delay="4">
+        <span class="road__dot"></span>
+        <div class="road__body">
+          <span class="road__when">Выпускъ пятый · +4 мѣсяца</span>
+          <h3>Закрытое тестирование</h3>
+          <p>Баланс, античит, поддержка торговых споров. Удержание D7 выше 25%.</p>
+        </div>
+      </li>
+      <li class="road__item reveal" data-delay="5">
+        <span class="road__dot road__dot--end"></span>
+        <div class="road__body">
+          <span class="road__when">Подписка открыта</span>
+          <h3>Три-четыре региона</h3>
+          <p>Компании, биржа, первые картели. Дальше — сезонная модель и новые берега.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== ПОДПИСКА ===================== -->
+<section class="subscribe" id="join">
+  <div class="subscribe__bg" aria-hidden="true"></div>
+  <div class="wrap subscribe__inner">
+    <p class="subscribe__stamp">Бланкъ подписки</p>
+    <h2 class="subscribe__title reveal">Подписка на ведомости</h2>
+    <p class="subscribe__lead reveal" data-delay="1">
+      Мы пришлём весть, когда откроется набор в первый промысловый сезон —
+      и когда будет готов прототип, который можно потрогать.
+    </p>
+    <form class="subscribe__form reveal" data-delay="2" id="joinForm" novalidate>
+      <label class="sr-only" for="email">Почта</label>
+      <input type="email" id="email" name="email" placeholder="почта для вестей" required autocomplete="email">
+      <button type="submit" class="stamp stamp--solid">Записаться</button>
+    </form>
+    <p class="subscribe__note" id="joinNote">Никакой рассылки дважды в день. Только по делу.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== ВЫХОДНЫЕ ДАННЫЕ ===================== -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="footer__mono">Н</span>
+      <div>
+        <p class="footer__name">Нуворишъ</p>
+        <p class="footer__sub">Ведомости Тихоокеанского края</p>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Подвал">
+      <a href="#about">К читателям</a>
+      <a href="#world">География</a>
+      <a href="#trades">Промыслы</a>
+      <a href="assets/Nouvorish_GDD_v0.1.pdf" target="_blank" rel="noopener">Устав (PDF)</a>
+    </nav>
+    <p class="footer__legal">Концепт-документ. Не финальная версия. © Товарищество «Нуворишъ»</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
