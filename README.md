@@ -22,6 +22,19 @@ Docs/                 — GDD (md, html, pdf)
 Tools/                — вспомогательные скрипты (check_story.py, конвертеры)
 ```
 
+## Публикация
+
+Репозиторий: https://github.com/Caspian-Hawk/nouvorish
+
+Сайт собран на GitHub Pages из папки `Site/`:
+
+- главная — https://caspian-hawk.github.io/nouvorish/
+- история — https://caspian-hawk.github.io/nouvorish/story.html
+
+Деплой запускается автоматически при пуше в `main`
+(`.github/workflows/pages.yml`). Ручной запуск: `Actions → Deploy site to
+GitHub Pages → Run workflow`.
+
 ## Как открыть в IntelliJ IDEA
 
 1. `File → Open…` → выбрать папку `C:\Users\Роман\IdeaProjects\nouvorish`.
