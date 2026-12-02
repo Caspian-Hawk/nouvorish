@@ -127,13 +127,22 @@
       '</figure>';
   }
 
-  /* текст сцен: строка = абзац, объект = врезка-рисунок.
+  /* текст сцен: строка = абзац, объект = врезка-рисунок или абзацъ,
+     зависящій отъ обстоятельствъ:
+       { if: {...}, text: '...', else: '...' } — виденъ, только если условіе
+       выполнено; else показывается, когда не выполнено.
      Фон сцены задаётся отдельно через scene.bg — в тексте он не дублируется. */
   function buildBlocks(scene, st) {
     var out = [];
     (scene.text || []).forEach(function (item) {
       if (item == null) return;
       if (typeof item === 'string') { out.push({ kind: 'p', html: inline(item, st) }); return; }
+      if (item.if) {
+        var ok = blockedReason(item.if, st) === null;
+        var txt = ok ? item.text : item['else'];
+        if (txt) out.push({ kind: 'p', html: inline(txt, st) });
+        return;
+      }
       if (item.image) out.push({ kind: 'fig', html: figureHTML(item.image, true) });
       else if (item.text) out.push({ kind: 'p', html: inline(item.text, st) });
     });
@@ -431,6 +440,18 @@
   }
 
   function renderScene() {
+    /* выборъ можетъ закончить исторію безъ отдѣльной сцены: { end: '…' } */
+    if (state.ended) {
+      el.chapter.textContent = 'Конец';
+      el.chapter.hidden = false;
+      el.title.textContent = state.ended;
+      el.place.textContent = '';
+      el.place.hidden = true;
+      el.body.innerHTML = '';
+      el.choices.innerHTML = '';
+      renderEnding({ end: true, endTitle: state.ended });
+      return;
+    }
     var scene = (data.scenes || {})[state.scene];
     if (!scene) {
       el.body.innerHTML = '<p class="stage__error">Сцена «' + esc(state.scene) + '» не найдена.</p>';
