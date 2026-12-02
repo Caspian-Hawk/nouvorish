@@ -211,7 +211,9 @@ body.sudba-page {
   background: linear-gradient(90deg, var(--burgundy), var(--brass) 45%, var(--burgundy));
 }
 
-/* --- сцена съ картиной: полновысотный экранъ, разсказъ подъ картиной ---
+/* --- сцена: одно полотно для всѣхъ параграфовъ — тёмная полоса во всю
+   ширину окна, картина сверху, разсказъ подъ нею. Бумажной карточки и
+   рамки больше нѣтъ: сцены безъ картины выглядятъ такъ же, какъ съ нею. ---
    убираемъ overflow: hidden — разсказъ прокручивается страницей,
    убираемъ justify+hyphens — текстъ не рвётся на пол-слова --- */
 .stage--painted {
@@ -393,8 +395,6 @@ body.sudba-page {
   border-radius: 4px;
 }
 .stage--painted .prose__p { color: #ecdfc4; }
-/* первый абзацъ — тѣмъ же кеглемъ, что и остальные (буквица остаётся) */
-.stage--painted .prose__p:first-of-type { font-size: clamp(16px, 1.2vw, 19px); }
 .stage--painted .prose__p:first-of-type::first-letter { color: var(--brass-2); }
 .stage--painted .prose__p strong { color: #f6ecd8; }
 .stage--painted .prose__p em { color: rgba(236, 223, 196, .8); }

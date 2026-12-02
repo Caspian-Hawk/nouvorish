@@ -447,7 +447,9 @@
     var bg = scene.bg || scene.image;
     if (typeof bg === 'string') bg = { src: bg };
     var src = bg && bg.src;
-    el.stage.classList.toggle('stage--painted', !!src);
+    /* всѣ сцены — одно полотно: тёмная полоса во всю ширину,
+       картина сверху (если есть), текстъ подъ нею */
+    el.stage.classList.add('stage--painted');
     if (el.art) {
       el.art.style.backgroundImage = src ? 'url("' + src + '")' : '';
       el.art.hidden = !src;
