@@ -234,14 +234,19 @@ body.sudba-page {
 }
 .stage--painted::before { display: none; }
 
-/* картина сцены: до самыхъ краёвъ окна, высотою до 88vh */
+/* картина сцены: до самыхъ краёвъ окна, пропорціи — отъ самой картинки.
+   Высота считается отъ ширины и соотношенія сторонъ (--art-ratio ставитъ
+   движокъ по натуральному размѣру файла), поэтому на телефонѣ и на
+   большомъ экранѣ видна вся картина, безъ обрѣзки по краямъ. */
 .scene-art { display: none; position: relative; }
 .stage--painted .scene-art {
   display: block;
   position: relative;
-  height: clamp(440px, 88vh, 1360px);
   width: calc(100% + 2 * var(--pad-x));
   margin-left: calc(-1 * var(--pad-x));
+  height: auto;
+  aspect-ratio: var(--art-ratio, 16 / 9);
+  max-height: clamp(320px, 88vh, 1360px);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -992,7 +997,7 @@ body.is-locked { overflow: hidden; }
 /* ---------- адаптивъ ---------- */
 
 @media (max-width: 720px) {
-  .stage--painted .scene-art { height: clamp(300px, 52vh, 520px); }
+  .stage--painted .scene-art { max-height: clamp(240px, 52vh, 520px); }
 }
 
 @media (max-width: 860px) {
@@ -1013,7 +1018,7 @@ body.is-locked { overflow: hidden; }
   .sudba-bar { gap: 8px 12px; padding: 8px 12px; }
   .mbtn { padding: 7px 8px; font-size: 9px; letter-spacing: .08em; }
   .stage--painted { padding-bottom: 18px; }
-  .stage--painted .scene-art { height: clamp(360px, 68vh, 640px); }
+  .stage--painted .scene-art { max-height: clamp(280px, 68vh, 640px); }
   .stage--painted .choices { gap: 8px; }
   .stage--painted .choice { flex: 1 1 100%; }
   .prose__p { text-align: left; }

@@ -439,6 +439,30 @@
     if (h > 0) document.documentElement.style.setProperty('--bar-real', h + 'px');
   }
 
+  /* пропорціи картины: полоса подстраивается подъ ширину экрана,
+     чтобы на телефонѣ и на большомъ мониторѣ картина не обрѣзалась */
+  var artRatios = {};
+  var artSrc = null;
+
+  function setArtRatio(src) {
+    artSrc = src || null;
+    if (!el.art) return;
+    if (!src) { el.art.style.removeProperty('--art-ratio'); return; }
+    if (artRatios[src]) {
+      el.art.style.setProperty('--art-ratio', artRatios[src]);
+      return;
+    }
+    el.art.style.removeProperty('--art-ratio');
+    var probe = new Image();
+    probe.onload = function () {
+      if (!probe.naturalWidth || !probe.naturalHeight) return;
+      var ratio = probe.naturalWidth + ' / ' + probe.naturalHeight;
+      artRatios[src] = ratio;
+      if (artSrc === src) el.art.style.setProperty('--art-ratio', ratio);
+    };
+    probe.src = src;
+  }
+
   function renderScene() {
     /* выборъ можетъ закончить исторію безъ отдѣльной сцены: { end: '…' } */
     if (state.ended) {
@@ -475,6 +499,7 @@
       el.art.style.backgroundImage = src ? 'url("' + src + '")' : '';
       el.art.hidden = !src;
       el.art.style.backgroundPosition = (bg && (bg.pos || bg.position)) || 'center';
+      setArtRatio(src);
     } else {
       el.stage.style.backgroundImage = src ? 'url("' + src + '")' : '';
     }
