@@ -75,11 +75,6 @@
     return null;
   }
 
-  /* въ полосѣ показываемъ только явныя характеристики */
-  function hudStats() {
-    return (data.stats || []).filter(function (s) { return !s.hidden && s.hud !== false; });
-  }
-
   /* формулировка мастерства навыка — какъ въ листѣ сыщика: безъ дробныхъ степеней */
   var TIERS = [
     { upTo: 24, text: 'не умеешь' },
@@ -367,10 +362,6 @@
     place: document.getElementById('place'),
     body: document.getElementById('prose'),
     choices: document.getElementById('choices'),
-    stats: document.getElementById('stats'),
-    money: document.getElementById('money'),
-    path: document.getElementById('pathBadge'),
-    turns: document.getElementById('turns'),
     toast: document.getElementById('toast'),
     credit: document.getElementById('sceneCredit'),
     modal: document.getElementById('modal'),
@@ -401,27 +392,6 @@
   }
 
   /* ---------- отрисовка ---------- */
-
-  function renderStats() {
-    var html = hudStats().map(function (s) {
-      var v = state.stats[s.id] || 0;
-      var max = s.max || 10;
-      var pct = Math.max(0, Math.min(100, (v / max) * 100));
-      return '<div class="stat' + (s.skill ? ' stat--skill' : '') + '">' +
-        '<span class="stat__ico" aria-hidden="true">' + esc(s.icon || '◆') + '</span>' +
-        '<span class="stat__label">' + esc(s.short || s.label) + '</span>' +
-        '<span class="stat__bar"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="stat__val">' + v + '</span>' +
-        '</div>';
-    }).join('');
-    el.stats.innerHTML = html;
-    el.money.textContent = fmtMoney(state.money);
-    el.turns.textContent = state.turns;
-
-    var pathName = pathLabel(state.flags.path);
-    el.path.textContent = pathName || 'Путь не избран';
-    el.path.classList.toggle('is-empty', !pathName);
-  }
 
   function pathLabel(path) {
     if (!path) return '';
@@ -509,7 +479,6 @@
       el.credit.hidden = !credit;
     }
 
-    renderStats();
     fitStage();
     el.choices.innerHTML = '';
 

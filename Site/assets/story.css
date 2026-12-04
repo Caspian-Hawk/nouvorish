@@ -92,92 +92,6 @@ body.sudba-page {
 .mbtn--ghost { border-color: transparent; color: var(--tel-dim); }
 .mbtn--ghost:hover { color: var(--brass-2); background: transparent; }
 
-/* ---------- статусъ въ шапке ---------- */
-
-.hud-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  flex: 1 1 340px;
-  min-width: 0;
-  padding: 4px 14px;
-  border-left: 1px solid var(--tel-line);
-  border-right: 1px solid var(--tel-line);
-}
-
-.hud-strip__path {
-  font-family: var(--serif-d);
-  font-size: 15px;
-  color: var(--brass-2);
-  white-space: nowrap;
-}
-.hud-strip__path.is-empty { color: var(--tel-dim); font-style: italic; font-size: 13px; }
-
-.hud-strip__turns,
-.hud-strip__money {
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--tel-dim);
-  white-space: nowrap;
-}
-.hud-strip__turns b,
-.hud-strip__money b {
-  font-family: var(--serif-d);
-  font-size: 14px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--tel-text);
-}
-
-.hud-strip__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-}
-
-/* компакт-характеристики: значокъ + цифра + микроскольная полоска */
-.stat {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--tel-text);
-  white-space: nowrap;
-}
-.stat__ico { color: var(--brass-2); font-size: 11px; }
-.stat__label { display: none; }
-/* навыки въ полосѣ: подпись нужна — иначе цифра безъ имени */
-.stat--skill .stat__ico { display: none; }
-.stat--skill .stat__label {
-  display: inline;
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: rgba(239, 228, 204, .72);
-}
-.stat--skill .stat__bar { display: none; }
-.stat__val {
-  font-family: var(--serif-d);
-  font-size: 14px;
-  color: var(--brass-2);
-  min-width: 18px;
-  text-align: right;
-}
-.stat__bar {
-  width: 42px;
-  height: 3px;
-  background: rgba(201, 164, 99, .18);
-  overflow: hidden;
-}
-.stat__bar i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--brass), var(--brass-2));
-  transition: width .45s ease;
-}
-
 /* ============ 3. СЦЕНА (полотнище) ============ */
 .stage {
   position: relative;
@@ -1001,15 +915,6 @@ body.is-locked { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  .hud-strip {
-    order: 3;
-    flex: 1 1 100%;
-    border-left: 0;
-    border-right: 0;
-    border-top: 1px solid var(--tel-line);
-    padding: 8px 0 2px;
-    gap: 6px 12px;
-  }
   .sudba-bar__menu { margin-left: auto; }
   .prose__p:first-of-type::first-letter { font-size: 2.6em; }
 }
@@ -1023,8 +928,6 @@ body.is-locked { overflow: hidden; }
   .stage--painted .choice { flex: 1 1 100%; }
   .prose__p { text-align: left; }
   .save-row { grid-template-columns: 1fr; }
-  .hud-strip__stats { gap: 3px 10px; }
-  .stat__bar { width: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
