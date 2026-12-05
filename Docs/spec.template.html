@@ -116,7 +116,11 @@
     padding-bottom: 6pt;
     margin: 0 0 14pt 0;
   }
-  .tocmark { color: #ffffff; font-size: 1pt; }
+  .toc-table { width: 100%; border-collapse: collapse; margin: 0 0 10pt 0; }
+  .toc-table td { border: none; padding: 2.5pt 0; vertical-align: bottom; }
+  .toc-page { text-align: right; width: 34pt; color: #5b5145; font-size: 10pt; }
+  .toc-l1 td.toc-title { font-weight: bold; color: #6b1d22; font-size: 11pt; padding-top: 6pt; }
+  .toc-l2 td.toc-title { padding-left: 14pt; font-size: 10.5pt; }
   .lead { font-size: 11.5pt; }
   .muted { color: #5b5145; }
 </style>
@@ -134,7 +138,7 @@
   <div class="cover-meta">
     Версия документа 1.0<br>
     5 декабря 2026 г.<br>
-    Редакция соответствует сборке ассетов&nbsp;?v=38
+    Редакция соответствует сборке ассетов&nbsp;?v=39
   </div>
 </div>
 
@@ -163,7 +167,9 @@
 
 <!-- ==================== СОДЕРЖАНИЕ ==================== -->
 <div class="toc-head">Содержание</div>
-<p class="tocmark">[[TOC]]</p>
+<table class="toc-table">
+{{TOC_ROWS}}
+</table>
 
 <!-- ==================== 1. ОБЩИЕ СВЕДЕНИЯ ==================== -->
 <h1>1. Общие сведения</h1>
@@ -343,7 +349,7 @@ nouvorish/<br>
 <p>Рабочая ветка — <span class="code">main</span>. При каждом пуше workflow <span class="code">.github/workflows/pages.yml</span> публикует содержимое папки <span class="code">Site</span> на GitHub Pages. Источник сборки в настройках репозитория — GitHub Actions. Адрес сайта: <span class="code">https://caspian-hawk.github.io/nouvorish/</span>.</p>
 
 <h2>4.8. Версионирование ассетов</h2>
-<p>При любом изменении <span class="code">story.css</span>, <span class="code">story.js</span> или <span class="code">story.data.js</span> в <span class="code">story.html</span> поднимается номер версии в параметре запроса: <span class="code">?v=38</span> → <span class="code">?v=39</span>. Это защищает игроков от старого файла в кэше браузера. Текущая версия — 38.</p>
+<p>При любом изменении <span class="code">story.css</span>, <span class="code">story.js</span> или <span class="code">story.data.js</span> в <span class="code">story.html</span> поднимается номер версии в параметре запроса: <span class="code">?v=38</span> → <span class="code">?v=39</span>. Это защищает игроков от старого файла в кэше браузера. Текущая версия — 39.</p>
 
 <!-- ==================== 5. МОДЕЛЬ ДАННЫХ ==================== -->
 <h1>5. Модель данных</h1>
@@ -911,7 +917,7 @@ p36: {<br>
 </ol>
 
 <div class="note">
-  <p><b>Конец документа.</b> Версия 1.0 от 5 декабря 2026 г. Редакция соответствует сборке ассетов ?v=38.</p>
+  <p><b>Конец документа.</b> Версия 1.0 от 5 декабря 2026 г. Редакция соответствует сборке ассетов ?v=39.</p>
 </div>
 
 </body>

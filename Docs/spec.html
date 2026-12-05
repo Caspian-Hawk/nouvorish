@@ -1,0 +1,1070 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Нуворишъ — Судьба. Техническая спецификация</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11pt;
+    color: #1c1a17;
+    line-height: 1.5;
+  }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19pt;
+    font-weight: bold;
+    color: #6b1d22;
+    border-bottom: 2px solid #a8813f;
+    padding-bottom: 6pt;
+    margin: 0 0 12pt 0;
+    page-break-before: always;
+  }
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13.5pt;
+    font-weight: bold;
+    color: #6b1d22;
+    margin: 16pt 0 6pt 0;
+  }
+  h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: #1c1a17;
+    margin: 12pt 0 4pt 0;
+  }
+  p { margin: 0 0 7pt 0; text-align: justify; }
+  ul, ol { margin: 0 0 8pt 20pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 6pt 0 12pt 0;
+    font-size: 9pt;
+  }
+  th {
+    background: #f2e8d5;
+    border: 1px solid #b99b63;
+    padding: 4pt 6pt;
+    text-align: left;
+    font-weight: bold;
+    color: #3a2f22;
+  }
+  td {
+    border: 1px solid #d3c3a2;
+    padding: 4pt 6pt;
+    vertical-align: top;
+  }
+  table.small { font-size: 8pt; }
+  table.small td, table.small th { padding: 2pt 4pt; }
+  table.passport td:first-child { width: 32%; background: #faf6ec; }
+  .code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    text-align: left;
+    background: #f8f4ea;
+    border-left: 3px solid #a8813f;
+    padding: 7pt 9pt;
+    margin: 6pt 0 12pt 0;
+  }
+  .note {
+    background: #fbf6ea;
+    border: 1px solid #e2d4b6;
+    padding: 8pt 10pt;
+    margin: 8pt 0 12pt 0;
+    font-size: 10pt;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .cover { text-align: center; page-break-after: always; }
+  .cover-brand {
+    font-size: 10pt;
+    letter-spacing: 4pt;
+    text-transform: uppercase;
+    color: #a8813f;
+    margin-top: 90pt;
+  }
+  .cover-kicker { font-size: 11pt; color: #5b5145; margin-top: 26pt; }
+  .cover-title {
+    font-size: 34pt;
+    line-height: 1.1;
+    font-weight: bold;
+    color: #6b1d22;
+    margin: 10pt 0 0 0;
+    letter-spacing: 1pt;
+  }
+  .cover-rule {
+    width: 140pt;
+    height: 2px;
+    background: #a8813f;
+    margin: 18pt auto;
+  }
+  .cover-sub { font-size: 16pt; color: #1c1a17; margin: 0 0 4pt 0; }
+  .cover-sub2 { font-size: 10.5pt; color: #5b5145; margin: 0; }
+  .cover-meta {
+    margin-top: 110pt;
+    font-size: 9.5pt;
+    color: #5b5145;
+    line-height: 1.8;
+  }
+  .toc-head {
+    font-size: 19pt;
+    font-weight: bold;
+    color: #6b1d22;
+    border-bottom: 2px solid #a8813f;
+    padding-bottom: 6pt;
+    margin: 0 0 14pt 0;
+  }
+  .toc-table { width: 100%; border-collapse: collapse; margin: 0 0 10pt 0; }
+  .toc-table td { border: none; padding: 2.5pt 0; vertical-align: bottom; }
+  .toc-page { text-align: right; width: 34pt; color: #5b5145; font-size: 10pt; }
+  .toc-l1 td.toc-title { font-weight: bold; color: #6b1d22; font-size: 11pt; padding-top: 6pt; }
+  .toc-l2 td.toc-title { padding-left: 14pt; font-size: 10.5pt; }
+  .lead { font-size: 11.5pt; }
+  .muted { color: #5b5145; }
+</style>
+</head>
+<body>
+
+<!-- ==================== ТИТУЛЬНЫЙ ЛИСТ ==================== -->
+<div class="cover">
+  <p class="cover-brand">Товарищество «Нуворишъ»</p>
+  <p class="cover-kicker">Браузерная текстовая ролевая игра</p>
+  <p class="cover-title">НУВОРИШЪ<br>СУДЬБА</p>
+  <div class="cover-rule"></div>
+  <p class="cover-sub">Техническая спецификация</p>
+  <p class="cover-sub2">Архитектура · модель данных · механики · интерфейс · публикация</p>
+  <div class="cover-meta">
+    Версия документа 1.0<br>
+    5 декабря 2026 г.<br>
+    Редакция соответствует сборке ассетов&nbsp;?v=39
+  </div>
+</div>
+
+<!-- ==================== ПАСПОРТ ДОКУМЕНТА ==================== -->
+<h1>Паспорт документа</h1>
+
+<table class="passport">
+  <tr><td>Полное наименование</td><td>«Нуворишъ — Судьба» — браузерная текстовая ролевая игра</td></tr>
+  <tr><td>Шифр документа</td><td>NV-SUD-SPEC-001</td></tr>
+  <tr><td>Версия</td><td>1.0</td></tr>
+  <tr><td>Дата</td><td>5 декабря 2026 г.</td></tr>
+  <tr><td>Статус</td><td>Действующая редакция</td></tr>
+  <tr><td>Разработка</td><td>NLP-Core-Team</td></tr>
+  <tr><td>Владелец репозитория</td><td>Caspian-Hawk (github.com/Caspian-Hawk/nouvorish)</td></tr>
+  <tr><td>Платформа</td><td>Веб-браузер: настольные и мобильные устройства; статический хостинг GitHub Pages</td></tr>
+  <tr><td>Технологии</td><td>HTML5, CSS3, JavaScript (ES5-совместимый), без сборки и фреймворков</td></tr>
+  <tr><td>Объём контента</td><td>62 сцены, 2 сюжетные ветки, 7 концовок, 12 характеристик, 13 записей</td></tr>
+  <tr><td>Язык интерфейса</td><td>Русский</td></tr>
+  <tr><td>Связанные документы</td><td>README.md, Docs/GDD.md, Docs/Nouvorish_GDD_v0.1.html</td></tr>
+</table>
+
+<h2>Аннотация</h2>
+<p class="lead">Документ описывает реализованную версию браузерной текстовой ролевой игры «Нуворишъ — Судьба»: назначение и состав продукта, архитектуру статического веб-приложения, модель игровых данных, механики прохождения, пользовательский интерфейс, требования к функциональности и качеству, порядок публикации и план развития.</p>
+<p>Спецификация предназначена для автора сюжета, разработчика движка, тестировщика и любого участника, который будет дополнять игру новыми сценами, механиками или платформами. Все количественные данные приведены по состоянию репозитория на дату документа.</p>
+<p>Документ фиксирует только то, что реализовано и проверено. Планируемые возможности (PWA, магазины приложений, сжатие иллюстраций) вынесены в разделы 12 и 14 и явно помечены как план.</p>
+
+<!-- ==================== СОДЕРЖАНИЕ ==================== -->
+<div class="toc-head">Содержание</div>
+<table class="toc-table">
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">Паспорт документа</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">5</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">Аннотация</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">5</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">1. Общие сведения</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">10</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">1.1. Назначение документа</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">10</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">1.2. Область применения</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">10</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">1.3. Краткая характеристика продукта</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">10</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">1.4. Соглашения документа</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">10</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">2. Термины и сокращения</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">11</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">3. Общее описание продукта</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">12</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.1. Идея</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">12</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.2. Целевая аудитория</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">12</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.3. Ключевые особенности</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">12</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.4. Состав контента</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">12</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.5. Игровой цикл</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">13</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">3.6. Соотношение с витриной index.html</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">13</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">4. Архитектура</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">14</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.1. Принципы</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">14</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.2. Структура репозитория</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">14</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.3. Компоненты</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">14</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.4. Поток данных</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">14</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.5. Технологический стек</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">15</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.6. Локальный запуск</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">15</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.7. Публикация</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">15</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">4.8. Версионирование ассетов</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">15</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">5. Модель данных</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">16</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.1. Состояние игры</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">16</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.2. Характеристики</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">16</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.3. Пути</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">17</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.4. Записи</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">17</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.5. Персона</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">18</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.6. Сохранения</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">18</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">5.7. Миграция старых сохранений</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">18</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">6. Формат сюжета</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">19</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.1. Сцена</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">19</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.2. Текст сцены</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">19</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.3. Выбор</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">19</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.4. Условия</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">20</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.5. Эффекты</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">20</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.6. Разметка текста</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">20</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.7. Пример сцены</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">20</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">6.8. Требования к данным</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">21</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">7. Игровые механики</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.1. Навыки и пороги</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.2. Лист героя</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.3. Скрытые шкалы</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.4. Реактивный текст</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.5. Отложенные последствия</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.6. Реплики-ключи</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">22</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.7. Записи и досье</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">23</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.8. Концовки</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">23</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">7.9. Защита от петель</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">23</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">8. Пользовательский интерфейс</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">24</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.1. Карта экранов</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">24</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.2. Шапка</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">24</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.3. Полотно сцены и картина</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">24</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.4. Заголовок и текст</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">24</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.5. Выборы</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">25</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.6. Финал</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">25</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.7. Модальные окна</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">25</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.8. Уведомления</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">25</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.9. Клавиатура</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">25</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.10. Адаптивность</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">26</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.11. Палитра и шрифты</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">26</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">8.12. Обратная связь и состояния</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">27</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">9. Функциональные требования</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">28</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">10. Нефункциональные требования</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">30</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">11. Данные игрока и приватность</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">31</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">11.1. Что хранится</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">31</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">11.2. Экспорт и перенос</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">31</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">11.3. Очистка</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">31</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">12. Публикация и развитие</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">12.1. Текущая схема</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">12.2. Процедура выпуска</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">12.3. PWA — установка из браузера (план)</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">12.4. Магазины приложений (план)</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">12.5. Ограничения платформ</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">32</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">13. Ограничения и известные проблемы</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">33</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">14. Дорожная карта</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">34</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">Приложение А. Реестр сцен</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">35</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">Приложение Б. Характеристики и записи</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">38</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">Б.1. Характеристики</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">38</td></tr>
+<tr><td style="border:none;padding:2pt 0 2pt 14pt;font-size:10.5pt;">Б.2. Записи</td><td style="border:none;padding:2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">38</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">Приложение В. Ключи localStorage</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">40</td></tr>
+<tr><td style="border:none;padding:7pt 0 2pt 0;font-weight:bold;color:#6b1d22;font-size:11pt;">Приложение Г. Чек-лист выпуска</td><td style="border:none;padding:7pt 0 2pt 0;text-align:right;width:34pt;color:#5b5145;font-size:10pt;">41</td></tr>
+
+</table>
+
+<!-- ==================== 1. ОБЩИЕ СВЕДЕНИЯ ==================== -->
+<h1>1. Общие сведения</h1>
+
+<h2>1.1. Назначение документа</h2>
+<p>Документ определяет состав, структуру и правила работы веб-приложения «Нуворишъ — Судьба», а также требования к его дальнейшему развитию. Он служит единой точкой правды при изменении сюжета, механик и интерфейса.</p>
+
+<h2>1.2. Область применения</h2>
+<p>Спецификация распространяется на игровую часть сайта — страницу <span class="code">story.html</span>, движок <span class="code">story.js</span>, данные сюжета <span class="code">story.data.js</span> и стили <span class="code">story.css</span>. Витрина <span class="code">index.html</span> описана в разделе 3.6 как отдельная концепт-страница, использующая общий бренд и общие стили.</p>
+
+<h2>1.3. Краткая характеристика продукта</h2>
+<table>
+  <tr><th>Признак</th><th>Значение</th></tr>
+  <tr><td>Жанр</td><td>Текстовая ролевая игра с выборами (interactive fiction)</td></tr>
+  <tr><td>Сеттинг</td><td>Российская империя, 1889 год; альтернативная история</td></tr>
+  <tr><td>Способ запуска</td><td>Открытие страницы в браузере; установка не требуется</td></tr>
+  <tr><td>Длительность фрагмента</td><td>Одна сюжетная ветка — 13–20 шагов до финала</td></tr>
+  <tr><td>Ветвление</td><td>Пехотное и морское училище; 7 концовок</td></tr>
+  <tr><td>Хранение прогресса</td><td>Локально в браузере (localStorage) + экспорт в файл</td></tr>
+  <tr><td>Доступ</td><td>https://caspian-hawk.github.io/nouvorish/story.html</td></tr>
+  <tr><td>Возрастная маркировка</td><td>16+ (дуэли, карточные долги, донос; без натурализма)</td></tr>
+</table>
+
+<h2>1.4. Соглашения документа</h2>
+<ul>
+  <li>Имена файлов и ключей данных выделяются моноширинным шрифтом: <span class="code">story.data.js</span>.</li>
+  <li>Термины «сцена» и «параграф» используются как синонимы и обозначают узел сюжета с идентификатором вида <span class="code">p36</span>.</li>
+  <li>Ссылки на разделы даются в виде «см. раздел 7.4».</li>
+  <li>Требования пронумерованы: FR — функциональные, NFR — нефункциональные.</li>
+</ul>
+
+<!-- ==================== 2. ТЕРМИНЫ ==================== -->
+<h1>2. Термины и сокращения</h1>
+<table>
+  <tr><th>Термин</th><th>Определение</th></tr>
+  <tr><td>Сцена (параграф)</td><td>Узел сюжета: заголовок, место действия, текст, варианты выбора и эффекты входа</td></tr>
+  <tr><td>Выбор</td><td>Кнопка ответа игрока; содержит текст, цель перехода, условие доступности и эффект</td></tr>
+  <tr><td>Переход</td><td>Смена текущей сцены по полю <span class="code">to</span></td></tr>
+  <tr><td>Условие</td><td>Набор требований к состоянию, при невыполнении которых выбор заблокирован</td></tr>
+  <tr><td>Эффект</td><td>Изменение характеристик, флагов, записей или капитала при выборе либо входе в сцену</td></tr>
+  <tr><td>Флаг</td><td>Логический признак события в состоянии игры (например, <span class="code">father_silence</span>)</td></tr>
+  <tr><td>Запись</td><td>Элемент списка <span class="code">items</span>: долг, знакомство, место, рана, документ</td></tr>
+  <tr><td>Навык</td><td>Числовая характеристика 0–100 с порогами проверок</td></tr>
+  <tr><td>Скрытая шкала</td><td>Числовая характеристика, которая в досье показывается словесным описанием, а не числом</td></tr>
+  <tr><td>Лист героя</td><td>Экран распределения 40 бонусных пунктов по навыкам перед началом игры</td></tr>
+  <tr><td>Досье</td><td>Модальное окно «Формулярный список» со всеми данными персонажа</td></tr>
+  <tr><td>Движок</td><td>Файл <span class="code">story.js</span>: чтение данных, состояние, отрисовка, сохранения</td></tr>
+  <tr><td>Данные сюжета</td><td>Файл <span class="code">story.data.js</span>: характеристики, записи, сцены</td></tr>
+  <tr><td>Ассет</td><td>Подключаемый файл: стили, скрипт, иллюстрация, шрифт</td></tr>
+  <tr><td>Автосохранение</td><td>Запись снимка состояния после каждого выбора</td></tr>
+  <tr><td>Слот</td><td>Именованная ячейка ручного сохранения (всего три)</td></tr>
+</table>
+
+<!-- ==================== 3. ОБЩЕЕ ОПИСАНИЕ ==================== -->
+<h1>3. Общее описание продукта</h1>
+
+<h2>3.1. Идея</h2>
+<p>Игрок проживает первый год жизни семнадцатилетнего дворянина, который выбирает между пехотным и морским училищем. Решения — от молчания в разговоре с отцом до доноса на товарищей — меняют не только финал, но и то, как читаются последующие сцены: текст реагирует на биографию, а часть реплик открывается только при достаточном навыке.</p>
+
+<h2>3.2. Целевая аудитория</h2>
+<ul>
+  <li>Читатели интерактивной прозы и текстовых RPG;</li>
+  <li>любители исторической прозы и альтернативной истории;</li>
+  <li>игроки, которым важен выбор с отложенными последствиями, а не бой в реальном времени.</li>
+</ul>
+
+<h2>3.3. Ключевые особенности</h2>
+<ul>
+  <li><b>Две ветки и семь концовок.</b> Пехотное и морское училище отличаются сценами, персонажами и условиями распределения.</li>
+  <li><b>Реактивный текст.</b> Абзацы сцен показываются или скрываются в зависимости от флагов, записей и характеристик.</li>
+  <li><b>Отложенные последствия.</b> Молчание отца, донос, карточные долги и дуэль возвращаются в поздних сценах.</li>
+  <li><b>Реплики-ключи.</b> Отдельные варианты ответа открываются за Красноречие, Обаяние или Тактику.</li>
+  <li><b>Лист героя.</b> Перед началом игры игрок распределяет 40 пунктов по шести навыкам.</li>
+  <li><b>Досье.</b> Формулярный список с ведомостью о лице, навыками, скрытыми шкалами, записями и последними решениями.</li>
+  <li><b>Без установки.</b> Игра открывается в браузере на телефоне и на компьютере.</li>
+  <li><b>Локальные сохранения.</b> Автосохранение, три слота, экспорт и импорт файла.</li>
+</ul>
+
+<h2>3.4. Состав контента</h2>
+<table>
+  <tr><th>Показатель</th><th>Количество</th><th>Пояснение</th></tr>
+  <tr><td>Сцены</td><td>62</td><td><span class="code">p1</span> … <span class="code">p62</span>, идут в файле по порядку номеров</td></tr>
+  <tr><td>Сюжетные ветки</td><td>2</td><td>Пехотное училище (<span class="code">infantry</span>), морское (<span class="code">naval</span>)</td></tr>
+  <tr><td>Концовки</td><td>7</td><td>Отказ в приёме, гвардия, колониальный полк, провинциальный полк, депо, флотилия, Кронштадт</td></tr>
+  <tr><td>Характеристики</td><td>12</td><td>6 навыков, 1 накопляемая, 5 скрытых шкал</td></tr>
+  <tr><td>Записи</td><td>13</td><td>Долги, знакомства, места, раны, документы</td></tr>
+  <tr><td>Иллюстрации</td><td>5</td><td>2 фотографии и 3 живописных полотна</td></tr>
+  <tr><td>Шагов до финала</td><td>13–20</td><td>Зависит от ветки и числа развилок</td></tr>
+</table>
+
+<h2>3.5. Игровой цикл</h2>
+<ol>
+  <li>Движок загружает данные сюжета и восстанавливает состояние из автосохранения либо начинает новую игру.</li>
+  <li>При новой игре открывается «Лист героя»: игрок распределяет 40 пунктов по шести навыкам.</li>
+  <li>Отрисовывается текущая сцена: глава, заголовок, место, картина, абзацы текста.</li>
+  <li>Игрок читает текст (с эффектом печатной машинки или без) и выбирает один из доступных вариантов.</li>
+  <li>Движок применяет эффект выбора, записывает решение в журнал, переходит в целевую сцену и применяет её эффект входа.</li>
+  <li>Состояние автоматически сохраняется; отрисовывается следующая сцена.</li>
+  <li>В финальной сцене показывается экран концовки с путём, числом шагов и капиталом.</li>
+</ol>
+
+<h2>3.6. Соотношение с витриной index.html</h2>
+<p>В репозитории соседствуют два продукта под общим брендом. Страница <span class="code">index.html</span> — концепт-витрина «Ведомости Тихоокеанского края»: газетная подача экономической MMO на Unreal Engine 5, которая не реализована. Страница <span class="code">story.html</span> — играбельная текстовая RPG «Судьба», описываемая настоящим документом. Витрина ссылается на игру пунктом меню «История»; игра ссылается на витрину кнопкой «Главная». Общими являются фирменные цвета и набор шрифтов.</p>
+
+<!-- ==================== 4. АРХИТЕКТУРА ==================== -->
+<h1>4. Архитектура</h1>
+
+<h2>4.1. Принципы</h2>
+<ul>
+  <li><b>Статика без сборки.</b> Нет пакетного менеджера, транспиляции и бандлера: браузер загружает исходные файлы.</li>
+  <li><b>Разделение данных и движка.</b> Весь сюжет и баланс вынесены в <span class="code">story.data.js</span>; движок не содержит текстов сцен.</li>
+  <li><b>Прогрессивное усложнение.</b> Новая сцена — это объект в данных; новая механика — поле условия или эффекта.</li>
+  <li><b>Отказоустойчивость хранения.</b> Любая ошибка localStorage перехватывается и не ломает игру.</li>
+  <li><b>Один экран.</b> Вся игра — одна страница; диалоги открываются модальными окнами.</li>
+</ul>
+
+<h2>4.2. Структура репозитория</h2>
+<p class="code">
+nouvorish/<br>
+&nbsp;&nbsp;README.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— описание проекта и история правок<br>
+&nbsp;&nbsp;Docs/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;GDD.md&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— игровой дизайн-документ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nouvorish_GDD_v0.1.html<br>
+&nbsp;&nbsp;Site/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;index.html&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— витрина «Ведомости»<br>
+&nbsp;&nbsp;&nbsp;&nbsp;story.html&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— игра «Судьба»<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_serve.ps1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— локальный сервер, порт 8771<br>
+&nbsp;&nbsp;&nbsp;&nbsp;assets/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;story.data.js&nbsp;&nbsp;— сюжет, характеристики, записи<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;story.js&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— движок<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;story.css&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— стили игры<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;styles.css&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— общие стили и палитра<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app.js&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— скрипты витрины<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hero.jpg, chart.jpg, присяга.png,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Отец и сын1.png, Знакомство в казарме.png<br>
+&nbsp;&nbsp;Tools/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;check_story.py&nbsp;&nbsp;— внешняя проверка графа (требует правки пути)<br>
+&nbsp;&nbsp;.github/workflows/pages.yml&nbsp;— публикация папки Site на GitHub Pages
+</p>
+
+<h2>4.3. Компоненты</h2>
+<table>
+  <tr><th>Файл</th><th>Роль</th><th>Зависимости</th></tr>
+  <tr><td><span class="code">story.html</span></td><td>Разметка страницы игры, подключение стилей и скриптов</td><td>story.css, story.data.js, story.js</td></tr>
+  <tr><td><span class="code">story.data.js</span></td><td>Объект <span class="code">window.NOVORISH_STORY</span>: характеристики, записи, персона, сцены</td><td>нет</td></tr>
+  <tr><td><span class="code">story.js</span></td><td>Движок: состояние, условия, эффекты, отрисовка, сохранения, досье</td><td>story.data.js, DOM, localStorage</td></tr>
+  <tr><td><span class="code">story.css</span></td><td>Оформление сцены, выборов, модалок, адаптив</td><td>styles.css (переменные палитры)</td></tr>
+  <tr><td><span class="code">styles.css</span></td><td>Общая палитра, шрифты, кнопки, модальная основа</td><td>Google Fonts</td></tr>
+</table>
+
+<h2>4.4. Поток данных</h2>
+<ol>
+  <li>Браузер загружает <span class="code">story.data.js</span> и создаёт глобальный объект сюжета.</li>
+  <li><span class="code">story.js</span> проверяет наличие данных и кэширует ссылки на элементы страницы.</li>
+  <li>Движок читает автосохранение из localStorage; при отсутствии создаёт новое состояние.</li>
+  <li>Функция отрисовки собирает блоки текста, проверяя условия, и выводит их в DOM.</li>
+  <li>Выбор игрока применяет эффект, меняет состояние и запускает переход.</li>
+  <li>После каждого выбора снимок состояния записывается в автосохранение.</li>
+  <li>Модальные окна читают то же состояние и не изменяют его, кроме листа героя и имени.</li>
+</ol>
+
+<h2>4.5. Технологический стек</h2>
+<table>
+  <tr><th>Слой</th><th>Реализация</th></tr>
+  <tr><td>Разметка</td><td>HTML5, семантические блоки, атрибуты доступности</td></tr>
+  <tr><td>Стили</td><td>CSS3: пользовательские свойства, grid, flex, clamp, aspect-ratio, media queries</td></tr>
+  <tr><td>Скрипты</td><td>JavaScript ES5-совместимый: <span class="code">var</span>, функции, без модулей и классов</td></tr>
+  <tr><td>Шрифты</td><td>Google Fonts: Old Standard TT, PT Serif, PT Mono</td></tr>
+  <tr><td>Хранение</td><td>localStorage; экспорт и импорт JSON-файла</td></tr>
+  <tr><td>Хостинг</td><td>GitHub Pages, публикация через GitHub Actions</td></tr>
+</table>
+
+<h2>4.6. Локальный запуск</h2>
+<p>Игра работает и при открытии файла напрямую, и с сервера. Для локальной разработки используется скрипт <span class="code">Site/_serve.ps1</span>, поднимающий статический сервер на порту 8771. Если порт занят, скрипт сообщает об этом и предлагает найти процесс командой <span class="code">netstat -ano | findstr :8771</span>.</p>
+
+<h2>4.7. Публикация</h2>
+<p>Рабочая ветка — <span class="code">main</span>. При каждом пуше workflow <span class="code">.github/workflows/pages.yml</span> публикует содержимое папки <span class="code">Site</span> на GitHub Pages. Источник сборки в настройках репозитория — GitHub Actions. Адрес сайта: <span class="code">https://caspian-hawk.github.io/nouvorish/</span>.</p>
+
+<h2>4.8. Версионирование ассетов</h2>
+<p>При любом изменении <span class="code">story.css</span>, <span class="code">story.js</span> или <span class="code">story.data.js</span> в <span class="code">story.html</span> поднимается номер версии в параметре запроса: <span class="code">?v=38</span> → <span class="code">?v=39</span>. Это защищает игроков от старого файла в кэше браузера. Текущая версия — 39.</p>
+
+<!-- ==================== 5. МОДЕЛЬ ДАННЫХ ==================== -->
+<h1>5. Модель данных</h1>
+
+<h2>5.1. Состояние игры</h2>
+<p>Состояние — обычный объект JavaScript, который полностью определяет текущее прохождение и сохраняется в localStorage.</p>
+<table>
+  <tr><th>Поле</th><th>Тип</th><th>Назначение</th></tr>
+  <tr><td><span class="code">scene</span></td><td>строка</td><td>Идентификатор текущей сцены</td></tr>
+  <tr><td><span class="code">money</span></td><td>число</td><td>Капитал в рублях; не может быть отрицательным</td></tr>
+  <tr><td><span class="code">stats</span></td><td>объект</td><td>Значения характеристик по идентификаторам</td></tr>
+  <tr><td><span class="code">flags</span></td><td>объект</td><td>Логические признаки событий и выбранный путь</td></tr>
+  <tr><td><span class="code">items</span></td><td>массив строк</td><td>Записи: долги, знакомства, места, раны, документы</td></tr>
+  <tr><td><span class="code">log</span></td><td>массив объектов</td><td>Журнал решений: сцена и текст выбора</td></tr>
+  <tr><td><span class="code">seen</span></td><td>объект</td><td>Счётчик посещений сцен</td></tr>
+  <tr><td><span class="code">turns</span></td><td>число</td><td>Число сделанных шагов</td></tr>
+  <tr><td><span class="code">born</span></td><td>число</td><td>Метка времени создания прохождения</td></tr>
+  <tr><td><span class="code">ended</span></td><td>строка или null</td><td>Заголовок концовки, выбранной прямо в сцене</td></tr>
+</table>
+
+<p class="code">
+{<br>
+&nbsp;&nbsp;scene: 'p36',<br>
+&nbsp;&nbsp;money: 0,<br>
+&nbsp;&nbsp;stats: { maths: 45, tactics: 40, fencing: 55, stealth: 40, charm: 50, oratory: 60,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invent: 0, duty: 2, doubt: 1, fame: 1, trust: 2, shadow: 0 },<br>
+&nbsp;&nbsp;flags: { path: 'infantry', father_silence: true, sheet_done: true },<br>
+&nbsp;&nbsp;items: ['oath_lagovskoy', 'scar_hand'],<br>
+&nbsp;&nbsp;log: [ { scene: 'p34', text: 'Остаться на праздниках в казарме' } ],<br>
+&nbsp;&nbsp;seen: { p1: 1, p6: 1, p36: 1 },<br>
+&nbsp;&nbsp;turns: 12,<br>
+&nbsp;&nbsp;born: 1765000000000,<br>
+&nbsp;&nbsp;ended: null<br>
+}
+</p>
+
+<h2>5.2. Характеристики</h2>
+<table>
+  <tr><th>id</th><th>Подпись</th><th>Тип</th><th>Диапазон</th><th>Старт</th></tr>
+  <tr><td>maths</td><td>Математика</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>tactics</td><td>Тактика</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>fencing</td><td>Фехтование</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>stealth</td><td>Скрытность</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>charm</td><td>Обаяние</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>oratory</td><td>Красноречие</td><td>Навык</td><td>0–100</td><td>40</td></tr>
+  <tr><td>invent</td><td>Изобретательность</td><td>Накопляемое</td><td>0–10</td><td>0</td></tr>
+  <tr><td>duty</td><td>Долг</td><td>Скрытая шкала</td><td>0–10</td><td>0</td></tr>
+  <tr><td>doubt</td><td>Сомнение</td><td>Скрытая шкала</td><td>0–10</td><td>0</td></tr>
+  <tr><td>fame</td><td>Слава</td><td>Скрытая шкала</td><td>0–10</td><td>0</td></tr>
+  <tr><td>trust</td><td>Доверие отца</td><td>Скрытая шкала</td><td>−5–10</td><td>0</td></tr>
+  <tr><td>shadow</td><td>Тень</td><td>Скрытая шкала</td><td>0–5</td><td>0</td></tr>
+</table>
+<p>У скрытых шкал задан словарь ощущений: каждому диапазону соответствует фраза, которую игрок видит в досье вместо числа. Например, для Тени при значении 3 — «тебя зовут доносчиком — вполголоса».</p>
+
+<h2>5.3. Пути</h2>
+<table>
+  <tr><th>id</th><th>Название</th><th>Звание в формуляре</th></tr>
+  <tr><td>infantry</td><td>Пехотное училище</td><td>юнкер пехотного училища</td></tr>
+  <tr><td>naval</td><td>Морское училище</td><td>гардемарин морского училища</td></tr>
+</table>
+
+<h2>5.4. Записи</h2>
+<table>
+  <tr><th>id</th><th>Подпись</th><th>Раздел досье</th></tr>
+  <tr><td>debt_demidov</td><td>Карточный долг перед Демидовым</td><td>Записи</td></tr>
+  <tr><td>debt_liharev</td><td>Карточный долг перед Лихаревым</td><td>Записи</td></tr>
+  <tr><td>circle_nights</td><td>Вечера кружка</td><td>Записи</td></tr>
+  <tr><td>shop_moyka</td><td>Лавка на Мойке</td><td>Места</td></tr>
+  <tr><td>garage_ruzhnikov</td><td>Гараж Ружникова</td><td>Места</td></tr>
+  <tr><td>volhov_eling</td><td>Эллинг Волхова</td><td>Места</td></tr>
+  <tr><td>eudokia_address</td><td>Адрес Евдокии Андреевны</td><td>Записи</td></tr>
+  <tr><td>underground</td><td>Связь с подпольем</td><td>Записи</td></tr>
+  <tr><td>diploma_honor</td><td>Отличие по выпуску</td><td>Записи</td></tr>
+  <tr><td>snitch</td><td>Тень доносчика</td><td>Записи</td></tr>
+  <tr><td>oath_lagovskoy</td><td>Присяга. Полковник Лаговской заметил вас</td><td>Люди</td></tr>
+  <tr><td>veretennikov</td><td>Доверие писаря Веретенникова</td><td>Люди</td></tr>
+  <tr><td>scar_hand</td><td>Шрам на правой руке</td><td>Раны</td></tr>
+</table>
+
+<h2>5.5. Персона</h2>
+<p>Статический объект <span class="code">persona</span> задаёт графы формулярного списка: имя, возраст, сословие, вероисповедание, место рождения, дом, образование. Любую графу можно переопределить из сцены через флаг с префиксом <span class="code">persona.</span>, например <span class="code">flags: { 'persona.home': 'дом на Фонтанке' }</span>.</p>
+
+<h2>5.6. Сохранения</h2>
+<table>
+  <tr><th>Ключ localStorage</th><th>Содержимое</th></tr>
+  <tr><td><span class="code">nouvorish.sudba.autosave</span></td><td>Снимок последнего прохождения</td></tr>
+  <tr><td><span class="code">nouvorish.sudba.saves</span></td><td>Объект ручных слотов 1, 2, 3</td></tr>
+  <tr><td><span class="code">nouvorish.sudba.prefs</span></td><td>Настройки: скорость печати текста</td></tr>
+</table>
+
+<p>Снимок сохранения включает служебные поля и полное состояние:</p>
+<p class="code">
+{<br>
+&nbsp;&nbsp;name: 'Пехотное училище',<br>
+&nbsp;&nbsp;scene: 'p36',<br>
+&nbsp;&nbsp;sceneTitle: 'Ёлка в общей зале',<br>
+&nbsp;&nbsp;turns: 12,<br>
+&nbsp;&nbsp;ts: 1765000000000,<br>
+&nbsp;&nbsp;state: { ... }<br>
+}
+</p>
+
+<h2>5.7. Миграция старых сохранений</h2>
+<p>Функция <span class="code">normalizeState</span> дополняет недостающие поля значениями по умолчанию: создаёт отсутствующие характеристики, добавляет стартовые записи, восстанавливает журнал и счётчики, проверяет существование текущей сцены и при необходимости возвращает игрока на старт. Благодаря этому сохранение, сделанное до появления новой характеристики, продолжает работать.</p>
+
+<!-- ==================== 6. ФОРМАТ СЮЖЕТА ==================== -->
+<h1>6. Формат сюжета</h1>
+
+<h2>6.1. Сцена</h2>
+<table>
+  <tr><th>Поле</th><th>Обязательность</th><th>Назначение</th></tr>
+  <tr><td><span class="code">chapter</span></td><td>нет</td><td>Надзаголовок: «Пролог», «Часть I · Пехотное училище», «Конец»</td></tr>
+  <tr><td><span class="code">title</span></td><td>да</td><td>Название сцены</td></tr>
+  <tr><td><span class="code">place</span></td><td>нет</td><td>Место и время действия</td></tr>
+  <tr><td><span class="code">bg</span></td><td>нет</td><td>Иллюстрация: строка-путь или объект с полями src, alt, credit</td></tr>
+  <tr><td><span class="code">text</span></td><td>да</td><td>Массив абзацев: строки, рисунки, условные вставки</td></tr>
+  <tr><td><span class="code">onEnter</span></td><td>нет</td><td>Эффект, применяемый при входе в сцену</td></tr>
+  <tr><td><span class="code">choices</span></td><td>нет</td><td>Массив вариантов выбора</td></tr>
+  <tr><td><span class="code">end</span>, <span class="code">endTitle</span></td><td>нет</td><td>Признак и заголовок концовки</td></tr>
+  <tr><td><span class="code">next</span></td><td>нет</td><td>Автоматический переход без выбора</td></tr>
+</table>
+
+<h2>6.2. Текст сцены</h2>
+<p>Каждый элемент массива <span class="code">text</span> — один из трёх видов:</p>
+<ul>
+  <li><b>строка</b> — обычный абзац;</li>
+  <li><b>объект с полем <span class="code">image</span></b> — врезка-рисунок внутри текста;</li>
+  <li><b>объект с полем <span class="code">if</span></b> — условный абзац: показывается, только если условие выполнено; необязательное поле <span class="code">'else'</span> задаёт вариант для невыполненного условия.</li>
+</ul>
+<p class="code">
+{<br>
+&nbsp;&nbsp;if: { flags: { father_silence: true } },<br>
+&nbsp;&nbsp;text: 'Отец не пишет. Ты складываешь ему письмо — короткое, о праздниках, о погоде, — и не отправляешь.',<br>
+&nbsp;&nbsp;'else': 'Отец в письме благодарит за «разумность».'<br>
+}
+</p>
+<div class="note"><p>Ключ <span class="code">else</span> записывается в кавычках, потому что это зарезервированное слово JavaScript. Движок читает его как <span class="code">item['else']</span>.</p></div>
+
+<h2>6.3. Выбор</h2>
+<table>
+  <tr><th>Поле</th><th>Обязательность</th><th>Назначение</th></tr>
+  <tr><td><span class="code">text</span></td><td>да</td><td>Текст кнопки</td></tr>
+  <tr><td><span class="code">to</span></td><td>да, кроме финала</td><td>Идентификатор целевой сцены</td></tr>
+  <tr><td><span class="code">if</span></td><td>нет</td><td>Условие доступности</td></tr>
+  <tr><td><span class="code">effect</span></td><td>нет</td><td>Эффект при выборе</td></tr>
+  <tr><td><span class="code">note</span></td><td>нет</td><td>Пояснение под текстом: требуемый навык, последствия</td></tr>
+  <tr><td><span class="code">end</span></td><td>нет</td><td>Завершение истории с указанным заголовком</td></tr>
+  <tr><td><span class="code">random</span></td><td>нет</td><td>Случайный переход из списка целей</td></tr>
+</table>
+
+<h2>6.4. Условия</h2>
+<table>
+  <tr><th>Ключ</th><th>Смысл</th></tr>
+  <tr><td><span class="code">path</span></td><td>Требуемый путь: infantry или naval</td></tr>
+  <tr><td><span class="code">stats</span></td><td>Требования к характеристикам: <span class="code">{ fame: '&gt;=2', charm: 55 }</span></td></tr>
+  <tr><td><span class="code">money</span></td><td>Минимальный капитал</td></tr>
+  <tr><td><span class="code">flags</span></td><td>Требуемые флаги; значение false требует отсутствия флага</td></tr>
+  <tr><td><span class="code">notFlags</span></td><td>Флаги, которых быть не должно</td></tr>
+  <tr><td><span class="code">items</span></td><td>Обязательные записи</td></tr>
+  <tr><td><span class="code">notItems</span></td><td>Записи, которых быть не должно</td></tr>
+  <tr><td><span class="code">any</span></td><td>Достаточно выполнения любого из вложенных условий</td></tr>
+</table>
+<p>Операторы сравнения: <span class="code">&gt;=</span>, <span class="code">&lt;=</span>, <span class="code">&gt;</span>, <span class="code">&lt;</span>, <span class="code">=</span>, <span class="code">!=</span>. Число без оператора означает «не меньше». При блокировке выбора движок показывает человеческую причину: «Нужно: Тактика не ниже 55», «Нет: Эллинг Волхова», «В деле есть: Тень доносчика».</p>
+
+<h2>6.5. Эффекты</h2>
+<table>
+  <tr><th>Ключ</th><th>Действие</th></tr>
+  <tr><td><span class="code">stats</span></td><td>Прибавить значения к характеристикам с ограничением по диапазону</td></tr>
+  <tr><td><span class="code">money</span></td><td>Изменить капитал; итог не ниже нуля</td></tr>
+  <tr><td><span class="code">flags</span></td><td>Установить флаги</td></tr>
+  <tr><td><span class="code">items.add</span></td><td>Добавить записи без дублей</td></tr>
+  <tr><td><span class="code">items.remove</span></td><td>Удалить записи</td></tr>
+</table>
+<p class="code">
+effect: {<br>
+&nbsp;&nbsp;stats: { fame: 1, trust: -1 },<br>
+&nbsp;&nbsp;flags: { naval_duel: true },<br>
+&nbsp;&nbsp;items: { add: ['scar_hand'], remove: ['debt_demidov'] }<br>
+}
+</p>
+
+<h2>6.6. Разметка текста</h2>
+<table>
+  <tr><th>Запись</th><th>Результат</th></tr>
+  <tr><td><span class="code">**текст**</span></td><td>Жирное начертание</td></tr>
+  <tr><td><span class="code">*текст*</span></td><td>Курсив</td></tr>
+  <tr><td><span class="code">{money}</span>, <span class="code">{fame}</span></td><td>Подстановка значения из состояния</td></tr>
+</table>
+
+<h2>6.7. Пример сцены</h2>
+<p class="code">
+p36: {<br>
+&nbsp;&nbsp;chapter: 'Часть I · Пехотное училище',<br>
+&nbsp;&nbsp;title: 'Ёлка в общей зале',<br>
+&nbsp;&nbsp;place: 'Казарма',<br>
+&nbsp;&nbsp;text: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;'Ты остаёшься. Ёлка в общей зале, мандариновые корки, зубрёжка перед семестровыми.',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if: { flags: { father_silence: true } },<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text: 'Отец не пишет. Ты складываешь ему письмо — короткое, о праздниках, о погоде, — и не отправляешь.',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'else': 'Отец в письме благодарит за «разумность».'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;onEnter: { stats: { trust: 1 } },<br>
+&nbsp;&nbsp;choices: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{ text: 'Дальше', to: 'p48' }<br>
+&nbsp;&nbsp;]<br>
+}
+</p>
+
+<h2>6.8. Требования к данным</h2>
+<ul>
+  <li>Идентификатор сцены уникален и имеет вид <span class="code">p</span> + номер.</li>
+  <li>Каждая цель <span class="code">to</span> существует среди сцен.</li>
+  <li>Каждая ссылка на характеристику или запись существует в соответствующих справочниках.</li>
+  <li>У сцены есть либо варианты выбора, либо признак концовки; сцена без выхода недопустима.</li>
+  <li>Сцены располагаются в файле по возрастанию номера — так проще править и дополнять.</li>
+  <li>Условия не должны создавать недостижимых веток; после правок выполняется проверка графа.</li>
+</ul>
+
+<!-- ==================== 7. МЕХАНИКИ ==================== -->
+<h1>7. Игровые механики</h1>
+
+<h2>7.1. Навыки и пороги</h2>
+<p>Шесть навыков начинаются с 40. Игрок распределяет 40 бонусных пунктов шагом по 5, не более 40 на один навык; таким образом значение навыка лежит в диапазоне 40–80. Проверки используют пороги 45, 50, 55 и 60 — это позволяет пройти любую проверку, вложившись в навык, но не все сразу.</p>
+
+<h2>7.2. Лист героя</h2>
+<p>Экран распределения открывается при новой игре, при перезапуске и при обновлении страницы, если распределение ещё не выполнено. Кнопка подтверждения активна только при нулевом остатке пунктов. Факт распределения фиксируется флагом <span class="code">sheet_done</span>, чтобы пролог не оказался непроходимым после перезагрузки.</p>
+
+<h2>7.3. Скрытые шкалы</h2>
+<p>Пять шкал — Долг, Сомнение, Слава, Доверие отца и Тень — не показываются числом. В досье они выводятся фразой, соответствующей диапазону. Это сохраняет неопределённость: игрок понимает, как к нему относятся, но не считает очки.</p>
+
+<h2>7.4. Реактивный текст</h2>
+<p>Абзацы с условием позволяют одной сцене читаться по-разному. Реализованы вставки для молчания отца (p6, p34, p36, p7), доноса (p17, p32, p7), долгов (p41, p43), подполья (p17, p62), дуэли (p4) и известности (p16). Условие проверяется тем же движком, что и доступность выбора, поэтому подсказки и логика совпадают.</p>
+
+<h2>7.5. Отложенные последствия</h2>
+<p>Решения возвращаются через флаги и записи. Молчание в прологе ставит <span class="code">father_silence</span> и меняет письма, рекомендацию и распределение. Донос ставит запись <span class="code">snitch</span> и закрывает гвардию. Карточный проигрыш добавляет долг, который проявляется в поздних сценах. Дуэль помечается флагом <span class="code">naval_duel</span> и больше не повторяется.</p>
+
+<h2>7.6. Реплики-ключи</h2>
+<table>
+  <tr><th>Сцена</th><th>Реплика</th><th>Условие</th><th>Следствие</th></tr>
+  <tr><td>p16</td><td>Перевести всё в шутку</td><td>Обаяние 55</td><td>Слава +1, без крови</td></tr>
+  <tr><td>p26</td><td>Осадить холодной вежливостью</td><td>Обаяние 55</td><td>Слава +1, без дуэли</td></tr>
+  <tr><td>p50</td><td>Написать отцу покаянное письмо</td><td>Красноречие 55</td><td>Доверие отца +1</td></tr>
+  <tr><td>p32</td><td>Изложить Лаговскому план лично</td><td>Красноречие 60</td><td>Обход через болото, Слава +1</td></tr>
+  <tr><td>p7</td><td>Просить о заступничестве</td><td>Присяга, Слава 1, без доноса</td><td>Гвардия</td></tr>
+  <tr><td>p28</td><td>Разговорить Волхова</td><td>Красноречие 55</td><td>Запись «Эллинг Волхова»</td></tr>
+  <tr><td>p62</td><td>Проситься в депо по рекомендации</td><td>Эллинг Волхова, Изобретательность 1</td><td>Гидрографическое депо</td></tr>
+</table>
+
+<h2>7.7. Записи и досье</h2>
+<p>Записи делятся на четыре раздела: «Записи на листе», «Важные места», «Значимые люди», «Раны и шрамы», плюс «Активы». Досье показывает ведомость о лице, навыки с полосой и степенью мастерства, скрытые шкалы словами, записи по разделам и последние двенадцать решений.</p>
+
+<h2>7.8. Концовки</h2>
+<table>
+  <tr><th>Сцена</th><th>Концовка</th><th>Условие</th></tr>
+  <tr><td>p53</td><td>В приёме отказано</td><td>Математика ниже 45 на пересдаче</td></tr>
+  <tr><td>p57</td><td>Гвардия</td><td>Слава 2 и Доверие отца 2 без доноса либо протекция Лаговского</td></tr>
+  <tr><td>p56</td><td>Колониальный полк</td><td>Собственное прошение</td></tr>
+  <tr><td>p59</td><td>Провинциальный полк</td><td>Распределение по указу</td></tr>
+  <tr><td>p58</td><td>Гидрографическое депо</td><td>Отличие и Слава 3 либо рекомендация Волхова</td></tr>
+  <tr><td>p55</td><td>Тихоокеанская флотилия</td><td>Сомнение 2 либо Эллинг Волхова</td></tr>
+  <tr><td>p60</td><td>Кронштадт</td><td>Распределение по умолчанию</td></tr>
+</table>
+
+<h2>7.9. Защита от петель</h2>
+<p>Морской путь содержал цикл <span class="code">p4 → p33 → p26 → p45 → p4</span>, бесконечно начислявший Славу. Инцидент с перчаткой помечается флагом <span class="code">naval_duel</span> при входе в p26, а вариант «держаться в стороне» в p4 закрывается этим флагом. Аналогично молчание отца закрывает повторный спор в прологе, а донос исключает повторный донос и гвардию.</p>
+
+<!-- ==================== 8. ИНТЕРФЕЙС ==================== -->
+<h1>8. Пользовательский интерфейс</h1>
+
+<h2>8.1. Карта экранов</h2>
+<table>
+  <tr><th>Экран</th><th>Тип</th><th>Назначение</th></tr>
+  <tr><td>index.html</td><td>Страница</td><td>Витрина «Ведомости Тихоокеанского края», ссылка на игру</td></tr>
+  <tr><td>story.html</td><td>Страница</td><td>Игра: шапка, сцена, выборы</td></tr>
+  <tr><td>Сохранения</td><td>Модалка</td><td>Автосейв, три слота, экспорт и импорт</td></tr>
+  <tr><td>Досье</td><td>Модалка</td><td>Формулярный список персонажа</td></tr>
+  <tr><td>Помощь</td><td>Модалка</td><td>Правила, обозначения, горячие клавиши</td></tr>
+  <tr><td>Настройки</td><td>Модалка</td><td>Скорость печати текста</td></tr>
+  <tr><td>Новая жизнь</td><td>Модалка</td><td>Подтверждение перезапуска</td></tr>
+  <tr><td>Лист героя</td><td>Модалка</td><td>Распределение 40 пунктов</td></tr>
+  <tr><td>Финал</td><td>Блок сцены</td><td>Итог: путь, шаги, капитал, кнопки</td></tr>
+</table>
+
+<h2>8.2. Шапка</h2>
+<p>Шапка закреплена сверху, имеет полупрозрачный тёмный фон с размытием и нижнюю линию. Слева — знак «Н» в рамке, название «Нуворішъ» и подпись «· Судьба». Справа — кнопки: «Главная», «Сохранения», «Досье», «Помощь», «Настройки», «Заново». Кнопки набраны малым кеглем с разрядкой, в верхнем регистре; при наведении подсвечиваются латунным цветом. Высота шапки измеряется скриптом и передаётся в переменную <span class="code">--bar-real</span>, чтобы сцена занимала ровно остаток экрана.</p>
+
+<h2>8.3. Полотно сцены и картина</h2>
+<p>Сцена оформлена как тёмное полотно во всю ширину: вертикальный градиент от <span class="code">#14211f</span> к <span class="code">#0d1615</span>, боковые отступы <span class="code">clamp(16px, 4.4vw, 56px)</span>, минимальная высота — экран минус шапка. Картина выходит за отступы до краёв окна. Её пропорции берутся из натурального размера файла: движок измеряет изображение и ставит переменную <span class="code">--art-ratio</span>, CSS использует <span class="code">aspect-ratio</span>. Высота ограничена: на широких экранах — <span class="code">88vh</span>, на узких — <span class="code">52vh</span> и <span class="code">68vh</span>. Поверх картины — мягкий градиент, снизу она растворяется в фоне текста. В правом верхнем углу — подпись источника.</p>
+
+<h2>8.4. Заголовок и текст</h2>
+<p>Над текстом идут глава (малый кегль, разрядка, бургундский цвет), название сцены (28–48 px), место действия и орнаментальная линейка. Абзацы набраны кеглем 16–19 px с межстрочным интервалом 1,8, выровнены по левому краю, без переносов. Первый абзац начинается буквицей: 3,1 em, латунного цвета, с обтеканием только внутри своего абзаца.</p>
+
+<h2>8.5. Выборы</h2>
+<p>Варианты выводятся сеткой кнопок с латунной полосой слева. Доступный вариант помечен знаком «❧», заблокированный — знаком «✕», приглушён и содержит причину блокировки. Под текстом может стоять пояснение: требуемый навык или последствие. На узких экранах кнопки занимают всю ширину.</p>
+
+<h2>8.6. Финал</h2>
+<p>Экран концовки показывает надзаголовок «Конец истории», название концовки, строку «Путь · шагов · капитал» и две кнопки: «Начать заново» и «Досье героя». Финал, выбранный прямо в сцене, отображается корректно: движок запоминает заголовок в состоянии и не перерисовывает сцену поверх него.</p>
+
+<h2>8.7. Модальные окна</h2>
+<table>
+  <tr><th>Окно</th><th>Содержимое</th><th>Особенности</th></tr>
+  <tr><td>Сохранения</td><td>Автосейв, слоты 1–3, экспорт, импорт</td><td>Удаление слота, дата и число шагов</td></tr>
+  <tr><td>Досье</td><td>Имя, звание, ведомость, навыки, шкалы, записи, решения</td><td>Широкая модалка 880 px, вписывание имени</td></tr>
+  <tr><td>Помощь</td><td>Правила, обозначения, клавиши</td><td>Справочный текст</td></tr>
+  <tr><td>Настройки</td><td>Три скорости печати</td><td>Выбор сохраняется в prefs</td></tr>
+  <tr><td>Новая жизнь</td><td>Предупреждение о перезаписи</td><td>Кнопки «Начать заново» и «Отмена»</td></tr>
+  <tr><td>Лист героя</td><td>Шесть навыков, остаток пунктов, шаг 5</td><td>Подтверждение только при нуле</td></tr>
+</table>
+<p>Модалка закрывается по клику на затемнение, по кнопке «✕» и клавишей Esc; при открытии прокрутка страницы блокируется.</p>
+
+<h2>8.8. Уведомления</h2>
+<p>Короткие сообщения («Записано в слот 2», «Лист героя вписан в дело», «Загружено») выводятся плашкой внизу по центру на 2,2 секунды. Уведомление не перекрывает выборы и не требует действия.</p>
+
+<h2>8.9. Клавиатура</h2>
+<table>
+  <tr><th>Клавиша</th><th>Действие</th></tr>
+  <tr><td>1–9</td><td>Выбрать доступный вариант с соответствующим номером</td></tr>
+  <tr><td>Enter</td><td>Пропустить печать текущей сцены</td></tr>
+  <tr><td>S</td><td>Сохранения</td></tr>
+  <tr><td>D</td><td>Досье</td></tr>
+  <tr><td>H</td><td>Помощь</td></tr>
+  <tr><td>Esc</td><td>Закрыть модальное окно</td></tr>
+</table>
+<p>Горячие клавиши не срабатывают при открытой модалке и при зажатых Ctrl, Alt или Meta.</p>
+
+<h2>8.10. Адаптивность</h2>
+<table>
+  <tr><th>Ширина экрана</th><th>Изменения</th></tr>
+  <tr><td>до 860 px</td><td>Меню прижимается вправо, буквица уменьшается до 2,6 em</td></tr>
+  <tr><td>до 720 px</td><td>Высота картины ограничивается 52vh</td></tr>
+  <tr><td>до 560 px</td><td>Кнопки меню компактнее, выборы во всю ширину, текст по левому краю, слоты сохранений в одну колонку, картина до 68vh</td></tr>
+</table>
+<p>Проверено на ширинах 360, 390, 496, 742, 768, 1414, 1894 и 1920 px: горизонтальная прокрутка отсутствует, картина сохраняет пропорции.</p>
+
+<h2>8.11. Палитра и шрифты</h2>
+<table>
+  <tr><th>Переменная</th><th>Значение</th><th>Роль</th></tr>
+  <tr><td>--paper</td><td>#f2e8d5</td><td>Бумага витрины</td></tr>
+  <tr><td>--ink</td><td>#1c1a17</td><td>Основной текст</td></tr>
+  <tr><td>--burgundy</td><td>#6b1d22</td><td>Акцент, заголовки</td></tr>
+  <tr><td>--brass</td><td>#a8813f</td><td>Латунь, линии, знаки</td></tr>
+  <tr><td>--brass-2</td><td>#c9a463</td><td>Светлая латунь, цифры</td></tr>
+  <tr><td>--tel</td><td>#16211f</td><td>Тёмное полотно сцены</td></tr>
+  <tr><td>--tel-text</td><td>#ddd0b4</td><td>Текст на тёмном</td></tr>
+  <tr><td>--tel-dim</td><td>#9c9482</td><td>Второстепенный текст</td></tr>
+</table>
+<p>Шрифты: Old Standard TT — заголовки и цифры, PT Serif — основной текст, PT Mono — служебные подписи. При недоступности Google Fonts браузер использует системные засечные шрифты.</p>
+
+<h2>8.12. Обратная связь и состояния</h2>
+<ul>
+  <li>Наведение на кнопку выбора меняет фон и сдвигает её на 1 px.</li>
+  <li>Заблокированный выбор не реагирует на клик и показывает причину.</li>
+  <li>Печать текста можно прервать кликом по сцене или клавишей Enter.</li>
+  <li>При системной настройке «уменьшить движение» анимации отключаются.</li>
+  <li>Ошибка localStorage показывается уведомлением и предлагает экспорт.</li>
+</ul>
+
+<!-- ==================== 9. ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ ==================== -->
+<h1>9. Функциональные требования</h1>
+
+<table>
+  <tr><th>Код</th><th>Требование</th></tr>
+  <tr><td>FR-01</td><td>Игра запускается в браузере без установки, сборки и серверной части.</td></tr>
+  <tr><td>FR-02</td><td>Новая игра начинается со сцены p1 «Вечер на Фонтанке».</td></tr>
+  <tr><td>FR-03</td><td>В прологе игрок выбирает пехотный или морской путь; выбор записывается в flags.path.</td></tr>
+  <tr><td>FR-04</td><td>Прохождение состоит из шагов: показ сцены, выбор, эффект, переход, автосохранение.</td></tr>
+  <tr><td>FR-05</td><td>Текст выводится с эффектом печати; скорость настраивается (без печати, медленно, быстро) и запоминается.</td></tr>
+  <tr><td>FR-06</td><td>Печать пропускается кликом по сцене или клавишей Enter.</td></tr>
+  <tr><td>FR-07</td><td>Выбор, условие которого не выполнено, блокируется и показывает причину по-русски.</td></tr>
+  <tr><td>FR-08</td><td>Эффекты изменяют характеристики, капитал, флаги и записи в пределах допустимых диапазонов.</td></tr>
+  <tr><td>FR-09</td><td>Абзацы с условием показываются или скрываются в зависимости от состояния; поддерживается вариант else.</td></tr>
+  <tr><td>FR-10</td><td>После каждого выбора состояние записывается в автосохранение.</td></tr>
+  <tr><td>FR-11</td><td>Игрок может сохранить игру в один из трёх слотов, загрузить и удалить слот.</td></tr>
+  <tr><td>FR-12</td><td>Автосохранение загружается при открытии страницы.</td></tr>
+  <tr><td>FR-13</td><td>Сохранение экспортируется в JSON-файл и импортируется обратно.</td></tr>
+  <tr><td>FR-14</td><td>Старые сохранения дополняются недостающими полями без потери прогресса.</td></tr>
+  <tr><td>FR-15</td><td>Досье показывает имя, звание, ведомость о лице, навыки, скрытые шкалы, записи и последние решения.</td></tr>
+  <tr><td>FR-16</td><td>Имя вписывается в досье и сохраняется вместе с прогрессом.</td></tr>
+  <tr><td>FR-17</td><td>Лист героя распределяет 40 пунктов шагом 5, не более 40 на навык.</td></tr>
+  <tr><td>FR-18</td><td>Кнопка подтверждения листа активна только при нулевом остатке пунктов.</td></tr>
+  <tr><td>FR-19</td><td>Лист героя открывается при новой игре, перезапуске и перезагрузке до распределения.</td></tr>
+  <tr><td>FR-20</td><td>История завершается экраном концовки с путём, числом шагов и капиталом.</td></tr>
+  <tr><td>FR-21</td><td>Финал, выбранный прямо в сцене, показывается и не перебивается повторной отрисовкой.</td></tr>
+  <tr><td>FR-22</td><td>Перезапуск выполняется только после подтверждения в модальном окне.</td></tr>
+  <tr><td>FR-23</td><td>Настройки скорости печати сохраняются между сессиями.</td></tr>
+  <tr><td>FR-24</td><td>Работают клавиши 1–9, Enter, S, D, H, Esc.</td></tr>
+  <tr><td>FR-25</td><td>Интерфейс адаптируется к ширине экрана от 360 px без горизонтальной прокрутки.</td></tr>
+  <tr><td>FR-26</td><td>Картина сцены сохраняет пропорции файла и не обрезается по краям.</td></tr>
+  <tr><td>FR-27</td><td>Уведомления подтверждают сохранение, загрузку и распределение листа.</td></tr>
+  <tr><td>FR-28</td><td>Движок проверяет граф сюжета и выводит замечания в консоль.</td></tr>
+  <tr><td>FR-29</td><td>Версия ассетов в story.html поднимается при каждом изменении стилей, движка или данных.</td></tr>
+  <tr><td>FR-30</td><td>Публикация обновления выполняется автоматически при пуше в main.</td></tr>
+  <tr><td>FR-31</td><td>Скрытые шкалы показываются словами, а не числами.</td></tr>
+  <tr><td>FR-32</td><td>Все семь концовок достижимы по условиям и записям.</td></tr>
+</table>
+
+<!-- ==================== 10. НЕФУНКЦИОНАЛЬНЫЕ ==================== -->
+<h1>10. Нефункциональные требования</h1>
+
+<table>
+  <tr><th>Код</th><th>Требование</th></tr>
+  <tr><td>NFR-01</td><td>Отсутствие сборки, пакетных менеджеров и внешних JS-библиотек.</td></tr>
+  <tr><td>NFR-02</td><td>Совместимость с актуальными Chrome, Edge, Firefox и Safari; синтаксис ES5-совместимый.</td></tr>
+  <tr><td>NFR-03</td><td>Полная загрузка страницы при первом визите — не более 25 МБ; цель после сжатия иллюстраций — менее 5 МБ.</td></tr>
+  <tr><td>NFR-04</td><td>Игра работает без сети после загрузки страницы; офлайн-запуск с домашнего экрана — в плане (PWA).</td></tr>
+  <tr><td>NFR-05</td><td>Доступность: семантическая разметка, aria-атрибуты у декоративных элементов, управление с клавиатуры, поддержка reduced motion.</td></tr>
+  <tr><td>NFR-06</td><td>Приватность: нет серверной части, аналитики и передачи данных; прогресс хранится только в браузере игрока.</td></tr>
+  <tr><td>NFR-07</td><td>Язык интерфейса — русский; в декоре допустима дореформенная орфография, в функциональных подписях — современная.</td></tr>
+  <tr><td>NFR-08</td><td>Надёжность: ошибки localStorage перехватываются, игра продолжает работать, игроку предлагается экспорт.</td></tr>
+  <tr><td>NFR-09</td><td>Типографика: русские кавычки, тире в диалогах, отсутствие переносов и растянутых пробелов.</td></tr>
+  <tr><td>NFR-10</td><td>Расширяемость: новая сцена добавляется объектом данных без правки движка.</td></tr>
+  <tr><td>NFR-11</td><td>Семантика витрины: заголовок, описание, Open Graph, иконка.</td></tr>
+  <tr><td>NFR-12</td><td>Контраст текста на тёмном полотне — не ниже 4,5:1 для основного текста.</td></tr>
+</table>
+
+<!-- ==================== 11. ДАННЫЕ ИГРОКА ==================== -->
+<h1>11. Данные игрока и приватность</h1>
+
+<h2>11.1. Что хранится</h2>
+<p>В браузере игрока хранятся: снимок текущего прохождения, до трёх ручных сохранений и настройка скорости печати. Иных персональных данных приложение не собирает: нет учётных записей, форм обратной связи и сетевых запросов, кроме загрузки шрифтов и статических файлов.</p>
+
+<h2>11.2. Экспорт и перенос</h2>
+<p>Кнопка «Экспорт в файл» сохраняет снимок в JSON с именем вида <span class="code">sudba-infantry-12.json</span>. Импорт принимает такой файл, проверяет структуру и восстанавливает прохождение. Это основной способ переноса прогресса между устройствами и резервного копирования.</p>
+
+<h2>11.3. Очистка</h2>
+<p>Очистка данных сайта в браузере удаляет сохранения безвозвратно. Игроку рекомендуется экспортировать файл перед очисткой. Серверная копия прогресса не существует.</p>
+
+<!-- ==================== 12. ПУБЛИКАЦИЯ ==================== -->
+<h1>12. Публикация и развитие</h1>
+
+<h2>12.1. Текущая схема</h2>
+<p>Исходники лежат в публичном репозитории GitHub. Ветка <span class="code">main</span> — рабочая. Workflow <span class="code">pages.yml</span> при пуше публикует папку <span class="code">Site</span> на GitHub Pages. Проверка выпуска включает: успешный статус workflow, ответ 200 для страниц и ассетов, наличие новой версии <span class="code">?v=</span> в разметке.</p>
+
+<h2>12.2. Процедура выпуска</h2>
+<ol>
+  <li>Внести правки в сюжет, движок или стили.</li>
+  <li>Поднять версию ассетов в <span class="code">story.html</span>.</li>
+  <li>Проверить граф сюжета и прогнать контрольные прохождения.</li>
+  <li>Обновить README, если изменились правила или состав функций.</li>
+  <li>Закоммитить изменения и выполнить пуш в <span class="code">main</span>.</li>
+  <li>Дождаться успешного деплоя и проверить живые страницы и версии ассетов.</li>
+</ol>
+
+<h2>12.3. PWA — установка из браузера (план)</h2>
+<p>Добавление манифеста, service worker и набора иконок превратит сайт в устанавливаемое приложение: иконка на домашнем экране, запуск без адресной строки, работа офлайн, автоматические обновления. Это наиболее дешёвый способ выполнить требование «скачать на телефон или ноутбук» без магазинов.</p>
+
+<h2>12.4. Магазины приложений (план)</h2>
+<table>
+  <tr><th>Магазин</th><th>Способ</th><th>Что нужно</th></tr>
+  <tr><td>RuStore</td><td>APK на основе TWA</td><td>Сборка Bubblewrap, подпись, карточка приложения; бесплатно</td></tr>
+  <tr><td>Google Play</td><td>Trusted Web Activity</td><td>Аккаунт разработчика, assetlinks.json на домене, политика конфиденциальности</td></tr>
+  <tr><td>Microsoft Store</td><td>MSIX из PWA</td><td>Пакет PWABuilder, карточка приложения</td></tr>
+  <tr><td>App Store (iOS)</td><td>Обёртка Capacitor</td><td>Mac, Xcode, аккаунт разработчика, прохождение ревью</td></tr>
+</table>
+<p>Во всех случаях используется тот же веб-код; нативная часть сводится к оболочке и системным настройкам.</p>
+
+<h2>12.5. Ограничения платформ</h2>
+<ul>
+  <li>iOS не устанавливает PWA из App Store — требуется отдельная сборка.</li>
+  <li>В PWA на iOS очистка данных Safari удаляет сохранения.</li>
+  <li>Для сборки TWA и Capacitor требуется Node.js, которого нет в текущем окружении разработки.</li>
+  <li>Оплата аккаунтов Google Play и Apple из отдельных регионов может быть затруднена.</li>
+</ul>
+
+<!-- ==================== 13. ОГРАНИЧЕНИЯ ==================== -->
+<h1>13. Ограничения и известные проблемы</h1>
+
+<table>
+  <tr><th>Область</th><th>Описание</th><th>Влияние</th></tr>
+  <tr><td>Распределение p7</td><td>Выбор «Принять распределение по указу» всегда ведёт в провинциальный полк, хотя текст обещает колониальный при Тени 3; Тень 3 без доноса недостижима</td><td>Расхождение текста и логики</td></tr>
+  <tr><td>Капитал</td><td>Ни один эффект не меняет money; капитал всегда равен нулю</td><td>Шкала присутствует, но не играет</td></tr>
+  <tr><td>Вес иллюстраций</td><td>Три PNG по 5,7–7,1 МБ, всего около 19,7 МБ</td><td>Долгая первая загрузка на мобильном интернете</td></tr>
+  <tr><td>Автотесты</td><td>В репозитории нет автоматических тестов; проверки выполнялись разовыми скриптами</td><td>Риск регрессий при правках данных</td></tr>
+  <tr><td>check_story.py</td><td>Скрипт содержит жёсткий путь к временной папке</td><td>Не запускается без правки</td></tr>
+  <tr><td>Витрина</td><td>index.html описывает нереализованную MMO под тем же брендом</td><td>Возможна путаница у нового игрока</td></tr>
+  <tr><td>Хранение</td><td>Прогресс только в localStorage</td><td>Теряется при очистке данных браузера</td></tr>
+  <tr><td>Офлайн</td><td>Нет service worker</td><td>Без сети страница не откроется</td></tr>
+</table>
+
+<!-- ==================== 14. ДОРОЖНАЯ КАРТА ==================== -->
+<h1>14. Дорожная карта</h1>
+
+<table>
+  <tr><th>Этап</th><th>Содержание</th><th>Результат</th></tr>
+  <tr><td>1</td><td>PWA: манифест, service worker, иконки, офлайн-кэш</td><td>Установка на телефон и ноутбук, запуск без сети</td></tr>
+  <tr><td>2</td><td>Сжатие иллюстраций в WebP, адаптивные размеры</td><td>Первая загрузка менее 5 МБ</td></tr>
+  <tr><td>3</td><td>Автоматическая проверка графа в CI</td><td>Защита данных от регрессий</td></tr>
+  <tr><td>4</td><td>Экономика: жалование, расходы, применение money</td><td>Капитал становится игровой шкалой</td></tr>
+  <tr><td>5</td><td>Упаковка в RuStore и Google Play через TWA</td><td>Приложение в магазинах</td></tr>
+  <tr><td>6</td><td>Обёртка Capacitor для iOS</td><td>Публикация в App Store</td></tr>
+  <tr><td>7</td><td>Расширение контента: артиллерийская и дипломатическая ветки, вторая часть</td><td>Рост объёма истории</td></tr>
+</table>
+
+<!-- ==================== ПРИЛОЖЕНИЕ А ==================== -->
+<h1>Приложение А. Реестр сцен</h1>
+<p>Все 62 сцены в порядке номеров. Колонка «Ведёт в» перечисляет цели переходов; пустое значение соответствует концовке.</p>
+
+<table class="small">
+  <tr><th>id</th><th>Глава</th><th>Название</th><th>Ведёт в</th></tr>
+  <tr><td>p1</td><td>Пролог</td><td>Вечер на Фонтанке</td><td>p6, p11, p9, p14, p19</td></tr>
+<tr><td>p2</td><td>Часть I · Пехотное училище</td><td>Долг</td><td>p16</td></tr>
+<tr><td>p3</td><td>Часть I · Училище</td><td>Провал</td><td>p20, p39, p53</td></tr>
+<tr><td>p4</td><td>Часть I · Морское училище</td><td>Зима на пирсе</td><td>p28, p33, p46</td></tr>
+<tr><td>p5</td><td>Часть I · Пехотное училище</td><td>Стук в перегородку</td><td>p48</td></tr>
+<tr><td>p6</td><td>Часть I · Пехотное училище</td><td>Экзаменационный зал</td><td>p20, p3</td></tr>
+<tr><td>p7</td><td>Распределение</td><td>Список в коридоре</td><td>p57, p56, p59</td></tr>
+<tr><td>p8</td><td>Часть I · Пехотное училище</td><td>В стороне</td><td>p16</td></tr>
+<tr><td>p9</td><td>Пролог</td><td>Перечень путей</td><td>p6, p11</td></tr>
+<tr><td>p10</td><td>Часть I · Пехотное училище</td><td>Гараж Ружникова</td><td>p15</td></tr>
+<tr><td>p11</td><td>Часть I · Морское училище</td><td>Экзаменационный зал</td><td>p39, p3</td></tr>
+<tr><td>p12</td><td>Часть I · Морское училище</td><td>Долг</td><td>p4</td></tr>
+<tr><td>p13</td><td>Часть I · Пехотное училище</td><td>Фараон</td><td>p44, p2</td></tr>
+<tr><td>p14</td><td>Пролог</td><td>Разговор с отцом</td><td>p9, p6</td></tr>
+<tr><td>p15</td><td>Часть I · Пехотное училище</td><td>Весна на исходе</td><td>p35, p21, p52, p32, p61</td></tr>
+<tr><td>p16</td><td>Часть I · Пехотное училище</td><td>Перчатка</td><td>p38, p34</td></tr>
+<tr><td>p17</td><td>Часть I · Пехотное училище</td><td>Финальные экзамены</td><td>p7</td></tr>
+<tr><td>p18</td><td>Часть I · Морское училище</td><td>Свой проход</td><td>p54</td></tr>
+<tr><td>p19</td><td>Пролог</td><td>Молчание</td><td>p1</td></tr>
+<tr><td>p20</td><td>Часть I · Пехотное училище</td><td>Присяга</td><td>p30</td></tr>
+<tr><td>p21</td><td>Часть I · Пехотное училище</td><td>Эскиз бронеавтомобиля</td><td>p32</td></tr>
+<tr><td>p22</td><td>Часть I · Морское училище</td><td>Речь с трибуны</td><td>p40</td></tr>
+<tr><td>p23</td><td>Часть I · Пехотное училище</td><td>Разбор на переправе</td><td>p17</td></tr>
+<tr><td>p24</td><td>Часть I · Пехотное училище</td><td>Томик Герцена</td><td>p5</td></tr>
+<tr><td>p25</td><td>Часть I · Морское училище</td><td>Клочок бумаги</td><td>p4</td></tr>
+<tr><td>p26</td><td>Часть I · Морское училище</td><td>Перчатка</td><td>p45, p4</td></tr>
+<tr><td>p27</td><td>Часть I · Пехотное училище</td><td>Самоволка</td><td>p24, p50</td></tr>
+<tr><td>p28</td><td>Часть I · Морское училище</td><td>Спуск катера</td><td>p29, p22</td></tr>
+<tr><td>p29</td><td>Часть I · Морское училище</td><td>Чертёжная Волхова</td><td>p40</td></tr>
+<tr><td>p30</td><td>Часть I · Пехотное училище</td><td>Первая зима</td><td>p13, p37, p8</td></tr>
+<tr><td>p31</td><td>Часть I · Пехотное училище</td><td>Шрам</td><td>p34, p4</td></tr>
+<tr><td>p32</td><td>Часть I · Пехотное училище</td><td>Манёвры под Красным Селом</td><td>p47, p23</td></tr>
+<tr><td>p33</td><td>Часть I · Морское училище</td><td>В стороне</td><td>p26</td></tr>
+<tr><td>p34</td><td>Часть I · Пехотное училище</td><td>Новый год</td><td>p36, p27</td></tr>
+<tr><td>p35</td><td>Часть I · Пехотное училище</td><td>Кружок на Песках</td><td>p32</td></tr>
+<tr><td>p36</td><td>Часть I · Пехотное училище</td><td>Ёлка в общей зале</td><td>p48</td></tr>
+<tr><td>p37</td><td>Часть I · Пехотное училище</td><td>Томик при свече</td><td>p16, p8</td></tr>
+<tr><td>p38</td><td>Часть I · Пехотное училище</td><td>За Песками</td><td>p49, p31</td></tr>
+<tr><td>p39</td><td>Часть I · Морское училище</td><td>Под Андреевским флагом</td><td>p43</td></tr>
+<tr><td>p40</td><td>Часть I · Морское училище</td><td>Финские шхеры</td><td>p18, p54</td></tr>
+<tr><td>p41</td><td>Часть I · Пехотное училище</td><td>С трибуны</td><td>p15</td></tr>
+<tr><td>p42</td><td>Часть I · Морское училище</td><td>Брат</td><td>p4</td></tr>
+<tr><td>p43</td><td>Часть I · Морское училище</td><td>Первая зима в собрании</td><td>p51, p25, p33</td></tr>
+<tr><td>p44</td><td>Часть I · Пехотное училище</td><td>Брат</td><td>p16</td></tr>
+<tr><td>p45</td><td>Часть I · Морское училище</td><td>У Шлиссельбургской дамбы</td><td>p4</td></tr>
+<tr><td>p46</td><td>Часть I · Морское училище</td><td>Ночная шлюпка</td><td>p40</td></tr>
+<tr><td>p47</td><td>Часть I · Пехотное училище</td><td>Обход через болото</td><td>p17</td></tr>
+<tr><td>p48</td><td>Часть I · Пехотное училище</td><td>Гонка «Заря»</td><td>p41, p10</td></tr>
+<tr><td>p49</td><td>Часть I · Пехотное училище</td><td>Спокойный юнкер</td><td>p34</td></tr>
+<tr><td>p50</td><td>Часть I · Пехотное училище</td><td>Карцер</td><td>p5</td></tr>
+<tr><td>p51</td><td>Часть I · Морское училище</td><td>Фараон на опилках</td><td>p42, p12</td></tr>
+<tr><td>p52</td><td>Часть I · Пехотное училище</td><td>Лавка на Мойке</td><td>p32</td></tr>
+<tr><td>p53</td><td>Конец</td><td>В приёме отказано</td><td>—</td></tr>
+<tr><td>p54</td><td>Часть I · Морское училище</td><td>Финальные экзамены</td><td>p62</td></tr>
+<tr><td>p55</td><td>Конец</td><td>Тихоокеанская флотилия</td><td>—</td></tr>
+<tr><td>p56</td><td>Конец</td><td>Колониальный полк</td><td>—</td></tr>
+<tr><td>p57</td><td>Конец</td><td>Гвардия</td><td>—</td></tr>
+<tr><td>p58</td><td>Конец</td><td>Гидрографическое депо</td><td>—</td></tr>
+<tr><td>p59</td><td>Конец</td><td>Провинциальный полк</td><td>—</td></tr>
+<tr><td>p60</td><td>Конец</td><td>Кронштадт</td><td>—</td></tr>
+<tr><td>p61</td><td>Часть I · Пехотное училище</td><td>Донос</td><td>p32</td></tr>
+<tr><td>p62</td><td>Распределение</td><td>Список у собрания</td><td>p58, p55, p60</td></tr>
+
+</table>
+
+<!-- ==================== ПРИЛОЖЕНИЕ Б ==================== -->
+<h1>Приложение Б. Характеристики и записи</h1>
+
+<h2>Б.1. Характеристики</h2>
+<table class="small">
+  <tr><th>id</th><th>Подпись</th><th>Тип</th><th>Диапазон</th><th>Старт</th><th>Словарь</th></tr>
+  <tr><td>maths</td><td>Математика</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>tactics</td><td>Тактика</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>fencing</td><td>Фехтование</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>stealth</td><td>Скрытность</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>charm</td><td>Обаяние</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>oratory</td><td>Красноречие</td><td>Навык</td><td>0–100</td><td>40</td><td>—</td></tr>
+  <tr><td>invent</td><td>Изобретательность</td><td>Накопляемое</td><td>0–10</td><td>0</td><td>—</td></tr>
+  <tr><td>duty</td><td>Долг</td><td>Скрытая шкала</td><td>0–10</td><td>0</td><td>5 ступеней</td></tr>
+  <tr><td>doubt</td><td>Сомнение</td><td>Скрытая шкала</td><td>0–10</td><td>0</td><td>5 ступеней</td></tr>
+  <tr><td>fame</td><td>Слава</td><td>Скрытая шкала</td><td>0–10</td><td>0</td><td>5 ступеней</td></tr>
+  <tr><td>trust</td><td>Доверие отца</td><td>Скрытая шкала</td><td>−5–10</td><td>0</td><td>5 ступеней</td></tr>
+  <tr><td>shadow</td><td>Тень</td><td>Скрытая шкала</td><td>0–5</td><td>0</td><td>6 ступеней</td></tr>
+</table>
+
+<h2>Б.2. Записи</h2>
+<table class="small">
+  <tr><th>id</th><th>Подпись</th><th>Раздел</th></tr>
+  <tr><td>debt_demidov</td><td>Карточный долг перед Демидовым</td><td>Записи</td></tr>
+  <tr><td>debt_liharev</td><td>Карточный долг перед Лихаревым</td><td>Записи</td></tr>
+  <tr><td>circle_nights</td><td>Вечера кружка: параграф 35</td><td>Записи</td></tr>
+  <tr><td>shop_moyka</td><td>Лавка на Мойке: параграф 52</td><td>Места</td></tr>
+  <tr><td>garage_ruzhnikov</td><td>Гараж Ружникова: параграф 21</td><td>Места</td></tr>
+  <tr><td>volhov_eling</td><td>Эллинг Волхова: параграф 29</td><td>Места</td></tr>
+  <tr><td>eudokia_address</td><td>Адрес Евдокии Андреевны: Мойка, 24</td><td>Записи</td></tr>
+  <tr><td>underground</td><td>Связь с подпольем</td><td>Записи</td></tr>
+  <tr><td>diploma_honor</td><td>Отличие по выпуску</td><td>Записи</td></tr>
+  <tr><td>snitch</td><td>Тень доносчика</td><td>Записи</td></tr>
+  <tr><td>oath_lagovskoy</td><td>Присяга. Полковник Лаговской заметил вас</td><td>Люди</td></tr>
+  <tr><td>veretennikov</td><td>Доверие писаря Веретенникова</td><td>Люди</td></tr>
+  <tr><td>scar_hand</td><td>Шрам на правой руке</td><td>Раны</td></tr>
+</table>
+
+<!-- ==================== ПРИЛОЖЕНИЕ В ==================== -->
+<h1>Приложение В. Ключи localStorage</h1>
+<table>
+  <tr><th>Ключ</th><th>Тип значения</th><th>Содержимое</th></tr>
+  <tr><td>nouvorish.sudba.autosave</td><td>JSON-объект</td><td>Снимок последнего прохождения</td></tr>
+  <tr><td>nouvorish.sudba.saves</td><td>JSON-объект</td><td>Слоты 1–3, каждый — снимок</td></tr>
+  <tr><td>nouvorish.sudba.prefs</td><td>JSON-объект</td><td>Поле speed: off, mid или fast</td></tr>
+</table>
+
+<!-- ==================== ПРИЛОЖЕНИЕ Г ==================== -->
+<h1>Приложение Г. Чек-лист выпуска</h1>
+<ol>
+  <li>Проверить синтаксис данных сюжета и движка.</li>
+  <li>Проверить, что все цели to существуют, а условия ссылаются на известные характеристики и записи.</li>
+  <li>Прогнать пехотный путь до «Списка в коридоре» и морской до «Списка у собрания».</li>
+  <li>Проверить показ условных абзацев и доступность реплик-ключей.</li>
+  <li>Проверить сохранения: автосейв, три слота, экспорт и импорт.</li>
+  <li>Проверить лист героя: остаток пунктов, лимит на навык, подтверждение.</li>
+  <li>Проверить адаптивность на ширинах 360, 390, 768 и 1920 px.</li>
+  <li>Поднять версию ассетов в story.html.</li>
+  <li>Обновить README при изменении правил.</li>
+  <li>Закоммитить, запушить и убедиться в успешном деплое.</li>
+</ol>
+
+<div class="note">
+  <p><b>Конец документа.</b> Версия 1.0 от 5 декабря 2026 г. Редакция соответствует сборке ассетов ?v=39.</p>
+</div>
+
+</body>
+</html>
