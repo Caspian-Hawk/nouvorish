@@ -908,6 +908,183 @@ body.is-locked { overflow: hidden; }
 }
 .stage--painted .stage__error { color: #f0b6b1; }
 
+/* ==========================================================================
+   ГЛАВНОЕ МЕНЮ
+   ========================================================================== */
+
+.menu {
+  width: min(100% - 2 * var(--pad), 1180px);
+  margin: clamp(18px, 3vw, 34px) auto clamp(40px, 7vw, 90px);
+}
+.menu[hidden] { display: none; }
+.stage[hidden] { display: none; }
+
+.menu__hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(300px, 50vh, 540px);
+  overflow: hidden;
+  border: 1px solid var(--brass-2);
+  background: #0d1615;
+}
+.menu__hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(.8) brightness(.6);
+}
+.menu__hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 16, 15, .1) 0%, rgba(10, 16, 15, .45) 48%, rgba(10, 16, 15, .96) 100%);
+}
+.menu__hero-text {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 3.4vw, 44px);
+  max-width: 760px;
+}
+.menu__kicker {
+  margin: 0 0 10px;
+  font-family: var(--serif-b);
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--brass-2);
+}
+.menu__title {
+  margin: 0;
+  font-family: var(--serif-d);
+  font-size: clamp(38px, 6.4vw, 74px);
+  line-height: 1.02;
+  letter-spacing: .04em;
+  color: var(--brass-2);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+}
+.menu__title span { color: #f4e9d2; }
+.menu__sub {
+  margin: 14px 0 0;
+  font-family: var(--serif-b);
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.6;
+  color: rgba(239, 228, 204, .82);
+}
+
+.menu__body { margin-top: clamp(24px, 3.4vw, 44px); }
+
+.menu__intro {
+  max-width: 74ch;
+  font-family: var(--serif-b);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.8;
+  color: rgba(236, 223, 196, .84);
+}
+.menu__intro p { margin: 0 0 10px; }
+.menu__intro b { color: #f4e9d2; font-weight: 700; }
+
+.menu__choose {
+  margin: clamp(26px, 4vw, 44px) 0 16px;
+  padding-bottom: 9px;
+  font-family: var(--serif-d);
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--brass-2);
+  border-bottom: 1px solid rgba(201, 164, 99, .32);
+}
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  color: var(--tel-text);
+  background: rgba(20, 30, 28, .62);
+  border: 1px solid rgba(201, 164, 99, .32);
+  cursor: pointer;
+  transition: transform .18s, border-color .18s, background .18s, box-shadow .18s;
+}
+.branch:hover,
+.branch:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--brass-2);
+  background: rgba(28, 42, 39, .82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+  outline: none;
+}
+
+.branch__art {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-color: #101c1a;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(201, 164, 99, .22);
+}
+.branch__art--empty {
+  display: grid;
+  place-items: center;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(201, 164, 99, .16), rgba(10, 16, 15, .05) 68%),
+    repeating-linear-gradient(135deg, rgba(201, 164, 99, .05) 0 1px, transparent 1px 14px);
+}
+.branch__mark {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
+  color: rgba(201, 164, 99, .6);
+}
+.branch__body { display: block; padding: 14px 16px 8px; }
+.branch__title {
+  display: block;
+  font-family: var(--serif-d);
+  font-size: clamp(18px, 1.7vw, 22px);
+  letter-spacing: .04em;
+  color: var(--brass-2);
+}
+.branch__slogan {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--serif-b);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(236, 223, 196, .7);
+}
+.branch__go {
+  display: block;
+  margin-top: auto;
+  padding: 0 16px 14px;
+  font-family: var(--serif-b);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(201, 164, 99, .78);
+}
+
+@media (max-width: 900px) {
+  .menu__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .menu__hero { min-height: 300px; }
+  .menu__hero img { object-position: center 22%; }
+  .menu__grid { grid-template-columns: 1fr; }
+  .branch__art { aspect-ratio: 16 / 8; }
+}
+
 /* ---------- адаптивъ ---------- */
 
 @media (max-width: 720px) {

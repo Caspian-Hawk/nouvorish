@@ -344,6 +344,7 @@
     state.log.push({ scene: state.scene, text: choice.text });
     applyEffect(choice.effect, state);
 
+    if (choice.menu) { showMenu(); return false; }
     if (choice.end) { finish(choice.end, state); return; }
 
     var target = choice.to;
@@ -355,6 +356,8 @@
   /* ---------- дом ---------- */
 
   var el = {
+    menu: document.getElementById('menuScreen'),
+    branchGrid: document.getElementById('branchGrid'),
     stage: document.getElementById('stage'),
     art: document.getElementById('sceneArt'),
     chapter: document.getElementById('chapter'),
@@ -433,7 +436,58 @@
     probe.src = src;
   }
 
+  /* ---------- главное меню ---------- */
+
+  function renderMenu() {
+    if (!el.branchGrid) return;
+    var list = window.NOVORISH_BRANCHES || [];
+    el.branchGrid.innerHTML = '';
+    list.forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'branch';
+      btn.setAttribute('data-branch', b.id);
+      var art = b.image
+        ? '<span class="branch__art" style="background-image:url(\'' + b.image + '\')"></span>'
+        : '<span class="branch__art branch__art--empty"><span class="branch__mark">' + (b.mark || '✦') + '</span></span>';
+      btn.innerHTML = art +
+        '<span class="branch__body">' +
+          '<span class="branch__title">' + esc(b.title) + '</span>' +
+          '<span class="branch__slogan">' + esc(b.slogan) + '</span>' +
+        '</span>' +
+        '<span class="branch__go">Выбрать →</span>';
+      btn.addEventListener('click', function () { startBranch(b); });
+      el.branchGrid.appendChild(btn);
+    });
+  }
+
+  function showMenu() {
+    renderMenu();
+    if (el.menu) el.menu.hidden = false;
+    if (el.stage) el.stage.hidden = true;
+    document.body.classList.add('is-menu');
+    fitStage();
+    window.scrollTo(0, 0);
+  }
+
+  function startBranch(b) {
+    if (!b || !b.prologue || !(data.scenes || {})[b.prologue]) return;
+    state = newState();
+    state.flags.path = b.path;
+    state.flags.branch = b.id;
+    gotoScene(b.prologue, state);
+    if (el.menu) el.menu.hidden = true;
+    if (el.stage) el.stage.hidden = false;
+    document.body.classList.remove('is-menu');
+    autoSave();
+    renderScene();
+    window.scrollTo(0, 0);
+  }
+
   function renderScene() {
+    if (el.menu) el.menu.hidden = true;
+    if (el.stage) el.stage.hidden = false;
+    document.body.classList.remove('is-menu');
     /* выборъ можетъ закончить исторію безъ отдѣльной сцены: { end: '…' } */
     if (state.ended) {
       el.chapter.textContent = 'Конец';
@@ -497,7 +551,7 @@
       return { node: node, html: b.html };
     }).filter(Boolean);
 
-    var speed = typeSpeed();
+    var speed = scene.instant ? 0 : typeSpeed();
     if (!speed) {
       nodes.forEach(function (n) { n.node.innerHTML = n.html; });
       showChoices(scene);
@@ -565,14 +619,17 @@
         (reason ? '<span class="choice__lock">' + esc(reason) + '</span>' : '');
       if (!reason) {
         btn.addEventListener('click', function () {
-          advance(choice, state);
+          var stay = advance(choice, state);
           autoSave();
-          renderScene();
+          if (stay !== false) renderScene();
           window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
       }
       el.choices.appendChild(btn);
     });
+
+    /* сцена может потребовать распределения листа героя (после пролога) */
+    if (scene && scene.sheet && !state.flags.sheet_done) openSheetSetup();
   }
 
   function renderEnding(scene) {
@@ -622,6 +679,7 @@
   function saves() { return readJSON(SAVE_KEY) || {}; }
 
   function writeSave(slot) {
+    if (!state) { toast('Сначала выберите путь'); return; }
     var all = saves();
     all[slot] = snapshot('Слот ' + slot);
     writeJSON(SAVE_KEY, all);
@@ -634,23 +692,23 @@
   }
 
   function restart() {
-    openModal('Новая жизнь', 
-      '<p class="modal__lead">Текущее прохождение будет перезаписано, черновик стёрт.</p>' +
+    if (!state) { showMenu(); return; }
+    openModal('Новая жизнь',
+      '<p class="modal__lead">Вернуться в главное меню и выбрать другую ветку? Текущее прохождение будет перезаписано, черновик стёрт.</p>' +
       '<div class="modal__tools">' +
-      '<button type="button" class="stamp stamp--solid" data-act="restart-ok">Начать заново</button>' +
+      '<button type="button" class="stamp stamp--solid" data-act="restart-ok">В главное меню</button>' +
       '<button type="button" class="stamp" data-close>Отмена</button>' +
       '</div>', false);
     el.modalBody.querySelector('[data-act="restart-ok"]').addEventListener('click', function () {
       closeModal();
-      state = newState();
-      gotoScene(state.scene, state);
-      autoSave();
-      renderScene();
-      openSheetSetup();
+      try { localStorage.removeItem(AUTO_KEY); } catch (e) { }
+      state = null;
+      showMenu();
     });
   }
 
   function exportSave() {
+    if (!state) { toast('Сначала выберите путь'); return; }
     var blob = new Blob([JSON.stringify(snapshot(), null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -773,6 +831,7 @@
   /* ---------- досье: формулярный список ---------- */
 
   function showDossier() {
+    if (!state) { toast('Сначала выберите путь'); return; }
     var st = state.stats || {};
 
     function norm(s) {
@@ -1120,9 +1179,7 @@
     /* если страницу обновили до распределения листа — вернуть его, иначе пролог непроходим */
     if (!state.flags.sheet_done && state.turns <= 1) openSheetSetup();
   } else {
-    state = newState();
-    gotoScene(state.scene, state);
-    renderScene();
-    openSheetSetup();
+    state = null;
+    showMenu();
   }
 })();
