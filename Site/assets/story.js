@@ -188,16 +188,6 @@
   /* возвращает null, если выбор доступен, иначе причину (строку) */
   function blockedReason(cond, state) {
     if (!cond) return null;
-    /* any: достаточно, чтобы прошло хотя бы одно изъ условій */
-    if (cond.any) {
-      var last = null;
-      for (var a = 0; a < cond.any.length; a++) {
-        var r = blockedReason(cond.any[a], state);
-        if (r === null) return null;
-        last = r;
-      }
-      return last || 'Условія не сложились';
-    }
     if (cond.path && state.flags.path !== cond.path) return 'Другой путь';
     if (cond.stats) {
       for (var k in cond.stats) {
@@ -231,6 +221,17 @@
       for (var n = 0; n < cond.notItems.length; n++) {
         if (state.items.indexOf(cond.notItems[n]) !== -1) return 'В деле есть: ' + itemName(cond.notItems[n]);
       }
+    }
+    /* any: достаточно, чтобы прошло хотя бы одно из условий;
+       остальные условия выше уже проверены */
+    if (cond.any) {
+      var last = null;
+      for (var a = 0; a < cond.any.length; a++) {
+        var r = blockedReason(cond.any[a], state);
+        if (r === null) return null;
+        last = r;
+      }
+      return last || 'Условия не сложились';
     }
     return null;
   }
